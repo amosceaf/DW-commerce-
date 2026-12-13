@@ -1,0 +1,1 @@
+(()=>{const f=document.querySelector('#settings-form'),p=DWC.get('profile',{});for(const k of ['business','owner','email'])f.elements[k].value=p[k]||'';f.addEventListener('submit',e=>{e.preventDefault();DWC.set('profile',Object.fromEntries(new FormData(f)));document.querySelector('#settings-message').textContent='Informations enregistrées sur cet appareil.'})})();

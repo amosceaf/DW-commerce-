@@ -27,3 +27,5 @@
 .landing-footer{min-height:76px;padding:15px max(24px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid rgba(232,238,234,.8);background:rgba(255,255,255,.72)}
 .landing-footer>span{font-size:11px;color:var(--muted)}
 @media(max-width:760px){.landing-header{padding:0 16px}.landing-hero{width:calc(100% - 36px);grid-template-columns:1fr;min-height:auto;padding:58px 0 45px;gap:8px}.landing-content h1{font-size:clamp(40px,10vw,54px)}.landing-content>p{font-size:14px}.landing-brand-art{min-height:180px;grid-row:1}.landing-brand-art img{width:155px}.landing-logo-halo{width:160px;height:160px}.art-caption{top:calc(50% + 63px);font-size:9px;letter-spacing:3px}.landing-orbit-one{width:340px;height:340px;right:-190px;top:20px}.landing-orbit-two{width:260px;height:260px;right:-145px;top:60px}.landing-footer{padding:18px;align-items:flex-start;flex-direction:column}.landing-footer .brand-mark{width:34px;height:34px;flex-basis:34px}.landing-note{align-items:flex-start}}
+
+body.app-page{visibility:hidden}

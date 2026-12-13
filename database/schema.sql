@@ -120,3 +120,25 @@ create table if not exists commerce.subscription_payments (
 );
 create index if not exists subscription_payments_company_created_idx
  on commerce.subscription_payments(company_id, created_at desc);
+
+
+-- Essai gratuit de 7 jours à la création d'un commerce.
+-- Exception : franckamosceaf@gmail.com bénéficie d'un accès permanent gratuit.
+create or replace function commerce.assign_initial_access()
+returns trigger language plpgsql as $$
+begin
+ if lower(coalesce(new.email,'')) = 'franckamosceaf@gmail.com' then
+  insert into commerce.subscriptions(company_id,plan_code,status,billing_period,starts_at,ends_at,provider)
+  values(new.id,'dwcommerce','active',null,now(),null,'complimentary');
+ else
+  insert into commerce.subscriptions(company_id,plan_code,status,billing_period,starts_at,ends_at,provider)
+  values(new.id,'dwcommerce','trialing',null,now(),now()+interval '7 days','trial');
+ end if;
+ return new;
+end;
+$$;
+
+ drop trigger if exists companies_initial_access on commerce.companies;
+create trigger companies_initial_access
+after insert on commerce.companies
+for each row execute function commerce.assign_initial_access();

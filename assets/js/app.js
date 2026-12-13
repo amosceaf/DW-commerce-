@@ -1,12 +1,58 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s);
-const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('dwc_'+k))??d}catch{return d}};
-const set=(k,v)=>localStorage.setItem('dwc_'+k,JSON.stringify(v));
-const applyTheme=t=>{const theme=t==='dark'?'dark':'light';document.documentElement.dataset.theme=theme;localStorage.setItem('dwc_theme',theme);};
+const read=(k,fallback=[])=>{try{const v=JSON.parse(localStorage.getItem('dwc_'+k));return v??fallback}catch{return fallback}};
+const write=(k,v)=>{try{localStorage.setItem('dwc_'+k,JSON.stringify(v));return true}catch(e){console.error('DW Commerce storage',e);notify('Enregistrement impossible sur cet appareil.');return false}};
+function notify(message){let el=$('#dwc-toast');if(!el){el=document.createElement('div');el.id='dwc-toast';el.className='dwc-toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}el.textContent=message;el.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('show'),2600)}
+const applyTheme=t=>{const theme=t==='dark'?'dark':'light';document.documentElement.dataset.theme=theme;try{localStorage.setItem('dwc_theme',theme)}catch{}};
 applyTheme(localStorage.getItem('dwc_theme')||'light');
-window.DWC={$,get,set,money:n=>new Intl.NumberFormat('fr-FR').format(Number(n)||0)+' FCFA',id:()=>Math.random().toString(36).slice(2,9).toUpperCase(),api:'https://dw-commerce-api.amosceaf.workers.dev',token:()=>localStorage.getItem('dwc_token'),access:true,subscription:null,applyTheme};
-function addSubscriptionLink(){const host=$('.app-topbar')||document.querySelector('.site-header');if(!host||host.querySelector('.subscription-global'))return;const a=document.createElement('a');a.className='btn btn-primary subscription-global';a.href='subscription.html';a.textContent='Abonnement';host.appendChild(a);}
-function showNotice(data){const content=$('.dashboard-content')||$('.storefront');if(!content)return;const s=data.subscription||{};if(s.status==='trialing'){const end=s.ends_at?new Date(s.ends_at):null;const date=end&&!isNaN(end)?end.toLocaleDateString('fr-FR'):'dans 7 jours';content.insertAdjacentHTML('afterbegin','<div class="access-notice trial-notice"><div><strong>Essai gratuit en cours</strong><span>Accès complet jusqu’au '+date+'.</span></div><a class="btn btn-primary" href="subscription.html">Voir les abonnements</a></div>');}else if(!data.access){document.body.classList.add('read-only');content.insertAdjacentHTML('afterbegin','<div class="access-notice locked-notice"><div><strong>Votre période d’essai est terminée</strong><span>Votre espace reste consultable. Pour ajouter des produits, modifier les stocks ou enregistrer des opérations, activez un abonnement.</span></div><a class="btn btn-primary" href="subscription.html">Choisir un abonnement</a></div>');document.querySelectorAll('.dashboard-content form').forEach(f=>{f.querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=true);f.addEventListener('submit',e=>e.preventDefault());});document.querySelectorAll('button[data-id],button[data-del],button[data-mutation], [data-action="mutate"]').forEach(el=>{el.disabled=true;el.setAttribute('aria-disabled','true');});}}
-if(document.body.classList.contains('app-page')){addSubscriptionLink();const token=localStorage.getItem('dwc_token');if(!token){location.replace('login.html');return;}fetch(window.DWC.api+'/api/auth/me',{headers:{Authorization:'Bearer '+token}}).then(async r=>{if(!r.ok){localStorage.removeItem('dwc_token');location.replace('login.html');return;}const data=await r.json();window.DWC.access=!!data.access;window.DWC.subscription=data.subscription||{};const savedProfile=JSON.parse(localStorage.getItem('dwc_profile')||'{}');localStorage.setItem('dwc_profile',JSON.stringify({business:data.company.name,owner:data.user.full_name,email:data.user.email,...savedProfile}));const n=$('#business-name');if(n)n.textContent=data.company.name;const o=$('#owner-name');if(o)o.textContent=(data.user.full_name||'commerçant').split(' ')[0];showNotice(data);document.body.style.visibility='visible';}).catch(()=>{document.body.style.visibility='visible';const content=$('.dashboard-content')||$('.storefront');if(content)content.insertAdjacentHTML('afterbegin','<div class="access-notice locked-notice"><strong>Connexion au service indisponible. Actualisez la page pour vérifier votre accès.</strong><a class="btn btn-primary" href="subscription.html">Abonnement</a></div>');});}
-const sidebar=$('.sidebar');if(sidebar&&!sidebar.id)sidebar.id='sidebar';const topbar=$('.app-topbar');if(topbar&&!$('#menu-toggle')){const menu=document.createElement('button');menu.type='button';menu.id='menu-toggle';menu.className='menu-toggle';menu.textContent='☰';menu.setAttribute('aria-label','Ouvrir le menu');topbar.prepend(menu);}const y=$('#year');if(y)y.textContent=new Date().getFullYear();const t=$('#menu-toggle');if(t)t.addEventListener('click',()=>$('#sidebar')?.classList.toggle('open'));
+window.DWC={$: $,get:read,set:write,money:n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Number(n)||0)+' FCFA',id:()=>globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2,11).toUpperCase(),api:'https://dw-commerce-api.amosceaf.workers.dev',token:()=>localStorage.getItem('dwc_token'),access:null,subscription:null,applyTheme,toast:notify};
+function addLink(host,href,label,cls){if(!host||host.querySelector('.'+cls))return;const a=document.createElement('a');a.className='btn btn-primary '+cls;a.href=href;a.textContent=label;host.appendChild(a)}
+function setupShell(){
+ const sidebar=$('.sidebar');if(!sidebar)return;
+ if(!sidebar.id)sidebar.id='sidebar';
+ const nav=sidebar.querySelector('.side-nav');
+ if(nav&&!nav.querySelector('a[href="settings.html"]')){const a=document.createElement('a');a.href='settings.html';a.textContent='⚙  Paramètres';nav.appendChild(a)}
+ const top=$('.app-topbar');if(top){let menu=$('#menu-toggle');if(!menu){menu=document.createElement('button');menu.type='button';menu.id='menu-toggle';menu.className='menu-toggle';menu.setAttribute('aria-label','Ouvrir le menu');menu.textContent='☰';top.prepend(menu)}addLink(top,'subscription.html','Abonnement','subscription-global')}
+ let scrim=$('#sidebar-scrim');if(!scrim){scrim=document.createElement('button');scrim.type='button';scrim.id='sidebar-scrim';scrim.className='sidebar-scrim';scrim.setAttribute('aria-label','Fermer le menu');document.body.appendChild(scrim)}
+}
+function closeMenu(){$('#sidebar')?.classList.remove('open');$('#sidebar-scrim')?.classList.remove('visible');document.body.classList.remove('menu-open')}
+function openMenu(){$('#sidebar')?.classList.add('open');$('#sidebar-scrim')?.classList.add('visible');document.body.classList.add('menu-open')}
+function lockMutations(){document.body.classList.add('read-only');document.querySelectorAll('#product-form,#order-form,#customer-form').forEach(f=>{f.querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=true);f.addEventListener('submit',e=>e.preventDefault())});document.querySelectorAll('button[data-id],button[data-del],button[data-mutation],[data-action="mutate"]').forEach(el=>{el.disabled=true;el.setAttribute('aria-disabled','true')})}
+function accessNotice(data){
+ const host=$('.dashboard-content')||$('.storefront');if(!host||host.querySelector('.access-notice'))return;
+ const s=data.subscription||{};
+ if(data.access===true&&s.status==='trialing'){
+  const end=s.ends_at?new Date(s.ends_at):null;const date=end&&!isNaN(end)?end.toLocaleDateString('fr-FR'):'dans 7 jours';
+  host.insertAdjacentHTML('afterbegin','<div class="access-notice trial-notice"><div><strong>Essai gratuit en cours</strong><span>Votre accès complet est actif jusqu’au '+date+'.</span></div><a class="btn btn-primary" href="subscription.html">Voir les abonnements</a></div>');
+ }else if(data.access===false){
+  lockMutations();
+  host.insertAdjacentHTML('afterbegin','<div class="access-notice locked-notice"><div><strong>Votre accès est en attente d’activation</strong><span>Vous pouvez consulter votre espace. Pour ajouter des produits, gérer les stocks et enregistrer des commandes, activez votre abonnement.</span></div><a class="btn btn-primary" href="subscription.html">Activer mon abonnement</a></div>');
+ }
+}
+setupShell();
+document.addEventListener('click',e=>{
+ const menu=e.target.closest('#menu-toggle');if(menu){e.preventDefault();$('#sidebar')?.classList.contains('open')?closeMenu():openMenu();return}
+ if(e.target.closest('#sidebar-scrim')){closeMenu();return}
+ if(e.target.closest('.side-nav a'))closeMenu();
+ const logout=e.target.closest('[data-dwc-logout]');if(logout){e.preventDefault();localStorage.removeItem('dwc_token');localStorage.removeItem('dwc_profile');location.href='login.html'}
+});
+if(document.body.classList.contains('app-page')){
+ const token=localStorage.getItem('dwc_token');
+ if(!token){location.replace('login.html');}
+ else{
+  fetch(window.DWC.api+'/api/auth/me',{headers:{Authorization:'Bearer '+token},cache:'no-store'})
+   .then(async r=>{const data=await r.json().catch(()=>({}));if(r.status===401){localStorage.removeItem('dwc_token');location.replace('login.html');throw new Error('Session expirée')}if(!r.ok)throw new Error(data.error||'Vérification du compte impossible');return data})
+   .then(data=>{
+    const s=data.subscription||{};const inferred=s.status==='active'||(s.status==='trialing'&&(!s.ends_at||new Date(s.ends_at)>new Date()));
+    const access=typeof data.access==='boolean'?data.access:inferred;
+    window.DWC.access=access;window.DWC.subscription=s;
+    const saved=read('profile',{});const profile={business:data.company?.name||'',owner:data.user?.full_name||'',email:data.user?.email||'',...saved};write('profile',profile);
+    const name=$('#business-name');if(name)name.textContent=profile.business||'Ma boutique';
+    const owner=$('#owner-name');if(owner)owner.textContent=(profile.owner||'commerçant').split(' ')[0];
+    accessNotice({...data,access,subscription:s});
+   })
+   .catch(err=>{console.error('DW Commerce access check:',err);window.DWC.access=false;const host=$('.dashboard-content')||$('.storefront');if(host&&!host.querySelector('.access-notice')){lockMutations();host.insertAdjacentHTML('afterbegin','<div class="access-notice locked-notice"><div><strong>Vérification de votre accès indisponible</strong><span>Actualisez la page ou vérifiez votre connexion avant de modifier vos données.</span></div><a class="btn btn-primary" href="subscription.html">Abonnement</a></div>')}})
+ }
+}
+const year=$('#year');if(year)year.textContent=new Date().getFullYear();
 })();

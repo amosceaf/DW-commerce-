@@ -18,8 +18,16 @@ Plateforme SaaS de gestion commerciale et de boutiques en ligne.
 - `assets/js/` : logique front-end.
 - `database/schema.sql` : schéma initial PostgreSQL pour le projet Neon DW Commerce.
 
+## Backend et abonnement
+- API Cloudflare Worker : `https://dw-commerce-api.amosceaf.workers.dev`.
+- Base Neon principale : projet `sweet-cherry-11433976`, base `dw_commerce`, schéma `commerce`.
+- Authentification serveur : inscription, connexion, sessions JWT et mots de passe hachés PBKDF2.
+- Abonnements : 1 mois 6 000 FCFA ; 3 mois 18 000 FCFA ; 6 mois 33 000 FCFA ; 12 mois 66 000 FCFA.
+- Paiement : Digital World / SaaS Pay via la fonction Supabase `payer` partagée avec DW Finance ; confirmation côté serveur avant activation.
+- Pages d'accès : `register.html`, `login.html`, `subscription.html`.
+
 ## État actuel
-Première base front-end statique. Les formulaires de catalogue, clients et commandes fonctionnent en mode démonstration via le stockage local du navigateur. Les comptes ne sont pas sécurisés et les données ne sont pas synchronisées entre appareils.
+L'inscription, la connexion et le parcours d'abonnement sont raccordés au backend. Les modules métier (produits, clients, commandes, stocks et rapports) restent encore en stockage local de démonstration et doivent être synchronisés avec Neon avant une ouverture commerciale complète.
 
 ## Étapes obligatoires avant production
 1. Créer une API/backend sécurisé connecté au projet Neon existant.

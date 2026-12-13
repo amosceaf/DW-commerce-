@@ -84,3 +84,39 @@ create table if not exists subscriptions (
 -- IMPORTANT : aucune clé Neon ni secret ne doit être placé dans le JavaScript public.
 -- Ajouter l'authentification serveur, les politiques RLS et les contrôles d'accès
 -- avant toute utilisation de données réelles ou ouverture multi-entreprises.
+
+-- Abonnements SaaS DW Commerce : les paiements sont encaissés par Digital World / SaaS Pay.
+-- La confirmation serveur du paiement active l'abonnement ; l'expiration ne supprime jamais les données.
+create table if not exists commerce.subscriptions (
+ id uuid primary key default gen_random_uuid(),
+ company_id uuid not null references commerce.companies(id) on delete cascade,
+ plan_code text not null default 'dwcommerce' check (plan_code = 'dwcommerce'),
+ status text not null default 'pending' check (status in ('pending','trialing','active','expired','past_due','cancelled')),
+ billing_period text check (billing_period in ('1_month','3_months','6_months','12_months')),
+ starts_at timestamptz,
+ ends_at timestamptz,
+ provider text not null default 'saspay',
+ provider_reference text,
+ created_at timestamptz not null default now(),
+ updated_at timestamptz not null default now()
+);
+create index if not exists subscriptions_company_status_idx
+ on commerce.subscriptions(company_id, status, ends_at desc);
+
+create table if not exists commerce.subscription_payments (
+ id uuid primary key default gen_random_uuid(),
+ company_id uuid not null references commerce.companies(id) on delete cascade,
+ subscription_id uuid references commerce.subscriptions(id) on delete set null,
+ amount_xof integer not null check (amount_xof in (6000,18000,33000,66000)),
+ duration_months smallint not null check (duration_months in (1,3,6,12)),
+ status text not null default 'pending' check (status in ('pending','paid','failed')),
+ provider text not null default 'saspay',
+ provider_reference text,
+ checkout_url text,
+ callback_token_hash text not null unique,
+ created_at timestamptz not null default now(),
+ paid_at timestamptz,
+ updated_at timestamptz not null default now()
+);
+create index if not exists subscription_payments_company_created_idx
+ on commerce.subscription_payments(company_id, created_at desc);

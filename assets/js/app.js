@@ -12,6 +12,7 @@ function setupShell(){
  if(!sidebar.id)sidebar.id='sidebar';
  const nav=sidebar.querySelector('.side-nav');
  if(nav&&!nav.querySelector('a[href="settings.html"]')){const a=document.createElement('a');a.href='settings.html';a.textContent='⚙  Paramètres';nav.appendChild(a)}
+ const logout=sidebar.querySelector('#logout,[data-dwc-logout]');if(logout)logout.setAttribute('data-dwc-logout','');else{const out=document.createElement('button');out.type='button';out.className='sidebar-logout';out.setAttribute('data-dwc-logout','');out.textContent='↪ Déconnexion';sidebar.appendChild(out)}
  const top=$('.app-topbar');if(top){let menu=$('#menu-toggle');if(!menu){menu=document.createElement('button');menu.type='button';menu.id='menu-toggle';menu.className='menu-toggle';menu.setAttribute('aria-label','Ouvrir le menu');menu.textContent='☰';top.prepend(menu)}addLink(top,'subscription.html','Abonnement','subscription-global')}
  let scrim=$('#sidebar-scrim');if(!scrim){scrim=document.createElement('button');scrim.type='button';scrim.id='sidebar-scrim';scrim.className='sidebar-scrim';scrim.setAttribute('aria-label','Fermer le menu');document.body.appendChild(scrim)}
 }

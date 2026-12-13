@@ -1,0 +1,1 @@
+document.querySelector('#saas-admin-form')?.addEventListener('submit',e=>{e.preventDefault();document.querySelector('#admin-message').textContent="Connexion désactivée. Le contrôle d'accès doit être vérifié côté serveur avant l'ouverture de la console.";});

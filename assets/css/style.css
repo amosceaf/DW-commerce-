@@ -59,3 +59,54 @@ body.app-page{visibility:hidden}
 
 /* Accès d'essai et mode consultation après expiration */
 .access-notice{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 20px;margin:0 0 24px;border:1px solid var(--line);border-radius:14px;background:#fff}.access-notice>div{display:grid;gap:5px}.access-notice strong{font:700 14px Manrope,sans-serif}.access-notice span{font-size:13px;color:var(--muted);line-height:1.5}.trial-notice{background:var(--green-soft);border-color:#ccebd9}.trial-notice strong{color:var(--green-dark)}.locked-notice{background:#fff8e9;border-color:#f2dfb4}.locked-notice strong{color:#8b5a13}.read-only form input:disabled,.read-only form select:disabled,.read-only form textarea:disabled{background:#f1f3f2;color:#9aa39e;cursor:not-allowed}.read-only button:disabled{opacity:.48;cursor:not-allowed;transform:none}.read-only .locked-action{opacity:.55;cursor:not-allowed;pointer-events:auto}.read-only .access-notice a{pointer-events:auto;opacity:1}@media(max-width:640px){.access-notice{align-items:flex-start;flex-direction:column}.access-notice .btn{width:100%}}
+
+/* DW Commerce — accessibilité, actions visibles et thèmes */
+:root{--app-bg:#f5f8f6;--panel-bg:#fff;--field-bg:#fff;--text-main:#18231f;--text-muted:#5f6d65;--border-main:#dce6df}
+:root[data-theme="dark"]{--app-bg:#111a16;--panel-bg:#1b2821;--field-bg:#142019;--text-main:#f2f7f3;--text-muted:#c0cec4;--border-main:#34463a;--green-soft:#183c2c;--purple-soft:#30264b;--line:#34463a;--ink:#f2f7f3;--muted:#c0cec4;--white:#1b2821;--bg:#111a16;--shadow:0 18px 55px rgba(0,0,0,.25)}
+body.app-page{background:var(--app-bg);color:var(--text-main)}
+.app-main,.dashboard-content{color:var(--text-main)}
+.app-topbar,.sidebar,.panel,.stat-card,.settings-section,.profile-chip{background:var(--panel-bg);color:var(--text-main);border-color:var(--border-main)}
+.muted,.demo-note,.panel p,.stat-card small{color:var(--text-muted)}
+.panel,.stat-card{border:1px solid var(--border-main);box-shadow:0 5px 18px rgba(20,45,30,.045)}
+.app-topbar{min-height:66px;border-bottom:1px solid var(--border-main)}
+.app-topbar a:not(.btn),.side-nav a{color:var(--text-main)}
+.side-nav a{display:flex;align-items:center;min-height:44px;padding:10px 13px;border-radius:9px;font-weight:600}
+.side-nav a:hover,.side-nav a.active{background:var(--green-soft);color:var(--green-dark)}
+:root[data-theme="dark"] .side-nav a:hover,:root[data-theme="dark"] .side-nav a.active{color:#7ee0ad}
+.btn{min-height:42px;font-weight:800;opacity:1;visibility:visible}
+.btn-primary{background:#118453;color:#fff;border:1px solid #118453}
+.btn-primary:hover{background:#0b7044;color:#fff}
+.btn-ghost{background:var(--panel-bg);color:var(--text-main);border:1px solid var(--border-main)}
+.text-button{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:36px;padding:7px 12px;border:1px solid #118453;border-radius:8px;background:#eaf8f1;color:#0b7044;font-weight:800;cursor:pointer}
+.text-button:hover{background:#cceedd}
+.subscription-global{margin-left:auto;flex:0 0 auto;min-width:132px;box-shadow:0 4px 14px rgba(17,132,83,.18)}
+.app-topbar{display:flex;align-items:center;gap:14px}
+input,select,textarea{background:var(--field-bg);color:var(--text-main);border:1px solid var(--border-main);min-height:42px}
+input::placeholder,textarea::placeholder{color:var(--text-muted);opacity:.8}
+label{color:var(--text-main)}
+table th{color:var(--text-muted)}table td{color:var(--text-main);border-color:var(--border-main)}
+.settings-section{padding:24px;margin-bottom:20px;border-radius:15px}
+.settings-section-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.settings-section-head h2,.subscription-settings h2{margin:0 0 5px;font:800 18px Manrope;color:var(--text-main)}
+.settings-section-head p,.subscription-settings p{margin:0;color:var(--text-muted);font-size:13px}
+.settings-symbol{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--green-soft);color:var(--green-dark);font-size:23px}
+.theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:16px}
+.theme-choice{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:12px;border:2px solid var(--border-main);border-radius:13px;background:var(--panel-bg);color:var(--text-main);cursor:pointer;text-align:left}
+.theme-choice.selected{border-color:#18a66a;box-shadow:0 0 0 3px rgba(24,166,106,.12)}
+.theme-choice b{font-size:14px}.theme-choice small{color:var(--text-muted);font-size:12px}
+.theme-preview{height:86px;width:100%;display:flex;gap:7px;padding:10px;border-radius:8px}
+.theme-preview i{display:block;border-radius:4px}.light-preview{background:#f3f6f4}.light-preview i:first-child{width:25%;background:#dce9e0}.light-preview i:nth-child(2){flex:1;background:#fff}.light-preview i:nth-child(3){width:18%;background:#b9e8ce}
+.dark-preview{background:#111a16}.dark-preview i:first-child{width:25%;background:#263a2e}.dark-preview i:nth-child(2){flex:1;background:#1b2821}.dark-preview i:nth-child(3){width:18%;background:#315f46}
+.settings-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.settings-form label{display:grid;gap:7px;font-size:13px;font-weight:700}
+.settings-form button,.settings-form .form-message{grid-column:1/-1;justify-self:start}
+.subscription-settings{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.access-notice{background:var(--panel-bg);border-color:var(--border-main);color:var(--text-main)}
+.access-notice span{color:var(--text-muted)}
+.trial-notice{background:var(--green-soft);border-color:#a6dfbf}
+.locked-notice{background:#fff4df;border-color:#e8cb8d;color:#51370d}
+.locked-notice span{color:#654c23}
+:root[data-theme="dark"] .locked-notice{background:#3a2b17;border-color:#73552b;color:#fff1d6}
+:root[data-theme="dark"] .locked-notice span{color:#e9d9bd}
+button:disabled,input:disabled,select:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:640px){.subscription-global{min-width:0;padding:10px 12px;font-size:12px}.settings-form{grid-template-columns:1fr}.theme-options{grid-template-columns:1fr 1fr}.subscription-settings{align-items:flex-start;flex-direction:column}.subscription-settings .btn{width:100%}.settings-section{padding:18px}}

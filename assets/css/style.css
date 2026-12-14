@@ -688,3 +688,21 @@ body.landing-page .brand-mark{background:transparent url('../img/dw-commerce-mar
 :root[data-theme="dark"] body.app-page .dashboard-profile .profile-chevron{
  color:#e8f0eb!important;
 }
+
+
+/* Lisibilité renforcée des valeurs et dates du graphique des ventes */
+.sales-chart svg{overflow:visible}
+.sales-chart .chart-axis{fill:#52645a!important;color:#52645a!important;font-size:12px;font-weight:700;letter-spacing:.1px}
+:root[data-theme="dark"] body.app-page .sales-chart .chart-axis{
+ fill:#f0f6f2!important;color:#f0f6f2!important;font-size:12px;font-weight:800;
+}
+:root[data-theme="dark"] body.app-page .sales-section .chart-legend,
+:root[data-theme="dark"] body.app-page .sales-section .chart-legend strong{color:#f3f7f4!important}
+:root[data-theme="dark"] body.app-page .sales-section .period-select,
+:root[data-theme="dark"] body.app-page .sales-section .period-select label{color:#dce8e0!important}
+:root[data-theme="dark"] body.app-page .sales-section .period-select select{background:#090e0b!important;color:#f5faf7!important;border-color:#46554b!important}
+.order-entry-form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.order-entry-form .order-stock-hint{grid-column:1/-1;margin:0;padding:10px 12px;border-radius:9px;background:#f3f8f5;color:#52645a;font-size:11px}
+.order-entry-form input[readonly]{font-weight:800}
+:root[data-theme="dark"] body.app-page .order-entry-form .order-stock-hint{background:#0b100d!important;color:#c5d2ca!important}
+@media(max-width:760px){.order-entry-form{grid-template-columns:1fr}}

@@ -623,3 +623,68 @@ body.landing-page .brand-mark{background:transparent url('../img/dw-commerce-mar
 :root[data-theme="dark"] body.app-page .positive{color:#79dba5!important}
 :root[data-theme="dark"] body.app-page .activity-week>header{border-color:#29332d!important}
 :root[data-theme="dark"] body.app-page .history-footnote{color:#aebdb3!important}
+
+
+/* Correctif ferme du thème noir — tableau de bord DW Commerce */
+:root[data-theme="dark"] body.app-page .dashboard-topbar{
+ background:#080a09!important;color:#f2f7f4!important;border-color:#29332d!important;
+}
+:root[data-theme="dark"] body.app-page .dashboard-content,
+:root[data-theme="dark"] body.app-page .dashboard-content *{
+ color:#e8f0eb!important;
+}
+:root[data-theme="dark"] body.app-page .dashboard-content{
+ background:#080a09!important;
+}
+:root[data-theme="dark"] body.app-page .dashboard-content .stat-card,
+:root[data-theme="dark"] body.app-page .dashboard-content .panel,
+:root[data-theme="dark"] body.app-page .dashboard-content .sales-section,
+:root[data-theme="dark"] body.app-page .dashboard-content .analytics-panel,
+:root[data-theme="dark"] body.app-page .dashboard-content .dashboard-mini-note,
+:root[data-theme="dark"] body.app-page .dashboard-content .demo-note,
+:root[data-theme="dark"] body.app-page .dashboard-content .access-notice{
+ background:#111513!important;color:#e8f0eb!important;border-color:#29332d!important;
+}
+:root[data-theme="dark"] body.app-page .dashboard-content .sales-chart,
+:root[data-theme="dark"] body.app-page .dashboard-content .status-chart-wrap,
+:root[data-theme="dark"] body.app-page .dashboard-content .orders-legend,
+:root[data-theme="dark"] body.app-page .dashboard-content .recent-sales-list,
+:root[data-theme="dark"] body.app-page .dashboard-content .dashboard-bottom-row,
+:root[data-theme="dark"] body.app-page .dashboard-content .dashboard-analytics{
+ background:transparent!important;
+}
+:root[data-theme="dark"] body.app-page .dashboard-content .muted,
+:root[data-theme="dark"] body.app-page .dashboard-content p,
+:root[data-theme="dark"] body.app-page .dashboard-content small,
+:root[data-theme="dark"] body.app-page .dashboard-content .stat-card>span,
+:root[data-theme="dark"] body.app-page .dashboard-content .stat-card small,
+:root[data-theme="dark"] body.app-page .dashboard-content .chart-empty,
+:root[data-theme="dark"] body.app-page .dashboard-content .chart-axis{
+ color:#b9c7bf!important;
+}
+:root[data-theme="dark"] body.app-page .dashboard-content .eyebrow,
+:root[data-theme="dark"] body.app-page .dashboard-content .positive,
+:root[data-theme="dark"] body.app-page .dashboard-content .panel-head>a,
+:root[data-theme="dark"] body.app-page .dashboard-content .dashboard-mini-note>a{
+ color:#83e3ad!important;
+}
+:root[data-theme="dark"] body.app-page .dashboard-content .kpi-icon,
+:root[data-theme="dark"] body.app-page .dashboard-content .dashboard-mini-note>span,
+:root[data-theme="dark"] body.app-page .dashboard-content .sale-bullet{
+ background:#183326!important;color:#9be6ba!important;
+}
+:root[data-theme="dark"] body.app-page .dashboard-content select,
+:root[data-theme="dark"] body.app-page .dashboard-content input,
+:root[data-theme="dark"] body.app-page .dashboard-content textarea{
+ background:#090e0b!important;color:#f2f7f4!important;border:1px solid #344239!important;
+}
+:root[data-theme="dark"] body.app-page .dashboard-content .orders-donut:after{
+ background:#111513!important;
+}
+:root[data-theme="dark"] body.app-page .dashboard-profile{
+ background:#111513!important;color:#f2f7f4!important;border-color:#29332d!important;
+}
+:root[data-theme="dark"] body.app-page .dashboard-profile .profile-label,
+:root[data-theme="dark"] body.app-page .dashboard-profile .profile-chevron{
+ color:#e8f0eb!important;
+}

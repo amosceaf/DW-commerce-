@@ -7,6 +7,6 @@ if(!root)return;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 root.innerHTML=products.length?products.map(x=>{
  const stock=Number(x.stock||0),available=stock>0;
- return '<article class="store-product"><div class="product-placeholder" aria-hidden="true">DW</div><div class="store-product-info"><h3>'+esc(x.name)+'</h3><strong class="store-product-price">'+DWC.money(x.price)+'</strong><span class="store-stock '+(available?'in-stock':'out-stock')+'">'+(available?'En stock : '+stock:'Rupture de stock')+'</span></div></article>';
+ return '<article class="store-product"><div class="product-placeholder" aria-hidden="true"><span>DW</span><small>APERÇU PRODUIT</small></div><div class="store-product-info"><h3>'+esc(x.name)+'</h3><strong class="store-product-price">'+DWC.money(x.price)+'</strong><span class="store-stock '+(available?'in-stock':'out-stock')+'">'+(available?'Disponible · '+stock+' en stock':'Indisponible · rupture de stock')+'</span></div></article>';
 }).join(''):'<div class="store-empty"><span class="store-empty-icon">▧</span><h3>Votre catalogue est vide</h3><p>Les produits que vous ajoutez dans la rubrique « Produits » apparaîtront ici automatiquement.</p></div>';
 })();

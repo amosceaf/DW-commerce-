@@ -340,3 +340,7 @@ td:first-child,th:first-child{padding-left:8px}
 @media(max-width:560px){.auth-page-modern{padding:82px 13px 22px}.auth-page-modern>.auth-brand{top:19px;left:17px}.auth-layout,.auth-layout-register{border-radius:16px}.auth-form-side{padding:30px 20px}.auth-card-modern .back-link{margin-bottom:24px}.auth-card-modern h2{font-size:25px}.auth-card-register form.register-grid{grid-template-columns:1fr}.auth-card-register .register-wide{grid-column:auto}.auth-layout-register .auth-form-side{padding-top:25px;padding-bottom:25px}}
 @media(max-width:760px){.dashboard-analytics{grid-template-columns:1fr}.dashboard-bottom-row{grid-template-columns:1fr}.sales-section{padding:19px 15px 13px}.sales-section-head{flex-direction:column}.period-select{width:100%}.status-chart-wrap{justify-content:flex-start;gap:24px}.sales-chart svg{height:220px}.analytics-panel{padding:18px}}
 @media(max-width:390px){.dashboard-kpis{grid-template-columns:1fr 1fr}.dashboard-kpis .stat-card{min-height:130px}.dashboard-kpis .stat-card b{font-size:17px}.status-chart-wrap{gap:14px}.orders-donut{width:120px;height:120px;flex-basis:120px}}
+
+/* Logo DW Commerce harmonisé sur le site et les espaces d'accès */
+body.landing-page .brand-mark{background:transparent url('../img/dw-commerce-mark.svg') center/contain no-repeat;color:transparent;box-shadow:none}
+.auth-page-modern .brand-mark{background:transparent url('../img/dw-commerce-mark.svg') center/contain no-repeat;color:transparent;box-shadow:none}

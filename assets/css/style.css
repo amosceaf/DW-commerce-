@@ -617,3 +617,9 @@ body.landing-page .brand-mark{background:transparent url('../img/dw-commerce-mar
 :root[data-theme="dark"] .activity-category{background:#29213e!important;color:#d5c8ff!important}
 @media(max-width:850px){#activity-note-form{grid-template-columns:1fr}.history-toolbar{align-items:flex-start;flex-direction:column}.history-controls{width:100%}.history-controls label{flex:1}.history-controls select{width:100%;min-width:0}}
 @media(max-width:600px){.history-compose,.history-board{padding:17px}.activity-card{grid-template-columns:32px minmax(0,1fr)}.activity-marker{width:30px;height:30px}.activity-actions{grid-column:2;justify-content:flex-start}.activity-week>header{align-items:flex-start;flex-direction:column}.activity-week>header .text-button{width:100%}}
+
+:root[data-theme="dark"] body.app-page .dashboard-profile .profile-avatar{background:#183326!important;color:#9be6ba!important}
+:root[data-theme="dark"] body.app-page .eyebrow{color:#79dba5!important}
+:root[data-theme="dark"] body.app-page .positive{color:#79dba5!important}
+:root[data-theme="dark"] body.app-page .activity-week>header{border-color:#29332d!important}
+:root[data-theme="dark"] body.app-page .history-footnote{color:#aebdb3!important}

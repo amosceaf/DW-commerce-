@@ -1,1 +1,12 @@
-(()=>{const p=DWC.get('profile',{}),a=DWC.get('products');document.querySelector('#store-name').textContent=p.business||'Ma boutique';document.querySelector('#store-count').textContent=a.length+' produit(s)';const root=document.querySelector('#store-products');root.innerHTML=a.length?a.map(x=>'<article class="store-product"><div class="product-placeholder">DW</div><h3>'+String(x.name).replace(/[&<>]/g,'')+'</h3><b>'+DWC.money(x.price)+'</b><p class="muted">Disponibilité : '+x.stock+'</p><a class="btn btn-primary btn-full" target="_blank" href="https://wa.me/?text='+encodeURIComponent('Bonjour, je souhaite commander : '+x.name)+'">Commander sur WhatsApp</a></article>').join(''):'<div class="empty-state">Ajoutez des produits dans votre espace commerçant pour les afficher ici.</div>'})();
+(()=>{'use strict';
+const p=DWC.get('profile',{}),products=DWC.get('products',[]);
+const name=document.querySelector('#store-name'),count=document.querySelector('#store-count'),root=document.querySelector('#store-products');
+if(name)name.textContent=p.business||'Ma boutique';
+if(count)count.textContent=products.length+' produit(s) au catalogue';
+if(!root)return;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+root.innerHTML=products.length?products.map(x=>{
+ const stock=Number(x.stock||0),available=stock>0;
+ return '<article class="store-product"><div class="product-placeholder" aria-hidden="true">DW</div><div class="store-product-info"><h3>'+esc(x.name)+'</h3><strong class="store-product-price">'+DWC.money(x.price)+'</strong><span class="store-stock '+(available?'in-stock':'out-stock')+'">'+(available?'En stock : '+stock:'Rupture de stock')+'</span></div></article>';
+}).join(''):'<div class="store-empty"><span class="store-empty-icon">▧</span><h3>Votre catalogue est vide</h3><p>Les produits que vous ajoutez dans la rubrique « Produits » apparaîtront ici automatiquement.</p></div>';
+})();

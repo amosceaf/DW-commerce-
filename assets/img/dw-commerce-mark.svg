@@ -1,9 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-<defs>
- <linearGradient id="g" x1="9" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#19B978"/><stop offset=".55" stop-color="#138D63"/><stop offset="1" stop-color="#7654D8"/></linearGradient>
- <linearGradient id="p" x1="25" y1="39" x2="56" y2="57" gradientUnits="userSpaceOnUse"><stop stop-color="#7654D8"/><stop offset="1" stop-color="#9B6CFA"/></linearGradient>
-</defs>
-<path d="M12 12.5h16.2c11.2 0 19.3 7.9 19.3 19.5S39.4 51.5 28.2 51.5H12V12.5Z" stroke="url(#g)" stroke-width="6.5" stroke-linejoin="round"/>
-<path d="m26 25 8.1 18.2L43 25l7.8 18.2L58 25" stroke="url(#p)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M17 19h9.5c7.2 0 12.1 5 12.1 13s-4.9 13-12.1 13H17" stroke="#fff" stroke-width="0" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="base" x1="12" y1="8" x2="84" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22C985"/>
+      <stop offset="1" stop-color="#08764F"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="56" y1="17" x2="82" y2="43" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#7654D8"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="5" width="86" height="86" rx="25" fill="url(#base)"/>
+  <path d="M29 39V32.5C29 21.7 37.5 14 48 14s19 7.7 19 18.5V39" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M21 36.5C21 33.5 23.5 31 26.5 31h43C72.5 31 75 33.5 75 36.5v39C75 78.5 72.5 81 69.5 81h-43C23.5 81 21 78.5 21 75.5v-39Z" fill="#fff"/>
+  <path d="M36 50v14.5c0 6.1 5.1 11 12 11s12-4.9 12-11V50" stroke="#11875B" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M75 10.5 78.5 19l8.5 3.5-8.5 3.5-3.5 8.5-3.5-8.5-8.5-3.5 8.5-3.5 3.5-8.5Z" fill="url(#shine)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
 </svg>

@@ -706,3 +706,12 @@ body.landing-page .brand-mark{background:transparent url('../img/dw-commerce-mar
 .order-entry-form input[readonly]{font-weight:800}
 :root[data-theme="dark"] body.app-page .order-entry-form .order-stock-hint{background:#0b100d!important;color:#c5d2ca!important}
 @media(max-width:760px){.order-entry-form{grid-template-columns:1fr}}
+
+
+/* DW Commerce — contraste et respiration du graphique des ventes */
+.sales-chart{padding:14px 10px 8px;min-height:300px}
+.sales-chart svg{overflow:visible;min-height:280px}
+.sales-chart .chart-axis{font-size:15px!important;font-weight:800!important;letter-spacing:.25px;fill:#263d31!important;color:#263d31!important}
+.sales-section .chart-legend strong{font-weight:800}
+:root[data-theme="dark"] body.app-page .sales-chart .chart-axis{font-size:15px!important;font-weight:800!important;fill:#f5fff8!important;color:#f5fff8!important}
+@media(max-width:600px){.sales-chart{padding:12px 4px 8px;min-height:290px}.sales-chart svg{min-height:270px}.sales-chart .chart-axis{font-size:14px!important;letter-spacing:0;font-weight:800!important}:root[data-theme="dark"] body.app-page .sales-chart .chart-axis{font-size:14px!important}}

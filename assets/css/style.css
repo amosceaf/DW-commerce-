@@ -476,3 +476,45 @@ body.landing-page .brand-mark{background:transparent url('../img/dw-commerce-mar
  .dashboard-profile{gap:5px;padding-right:6px}
  .dashboard-profile .profile-label{font-size:9px}
 }
+
+/* Ajustements lisibilité de l'en-tête du dashboard */
+.dashboard-topbar{min-height:76px;height:auto;padding:12px clamp(20px,3.2vw,46px);gap:clamp(16px,2.4vw,32px)}
+.topbar-breadcrumb{gap:clamp(10px,1.4vw,18px);font-size:clamp(12px,.95vw,14px);line-height:1.45;flex-wrap:wrap}
+.topbar-breadcrumb .breadcrumb-parent{white-space:normal}
+.topbar-breadcrumb strong{font-size:clamp(13px,1vw,15px);white-space:normal}
+.dashboard-profile{flex:0 0 auto;gap:11px;padding:7px 14px 7px 8px;min-height:48px}
+.dashboard-profile .profile-avatar{width:34px;height:34px}
+.dashboard-profile .profile-label{font-size:12px}
+@media(max-width:760px){
+ .dashboard-topbar{min-height:72px;height:auto;padding:10px 16px;gap:13px}
+ .topbar-breadcrumb{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:7px;row-gap:2px;min-width:0;font-size:11px;line-height:1.25}
+ .topbar-breadcrumb .breadcrumb-parent{grid-column:1/-1;font-size:10px}
+ .topbar-breadcrumb .breadcrumb-separator{display:none}
+ .topbar-breadcrumb strong{grid-column:1/-1;font-size:12px;white-space:normal}
+ .dashboard-profile{min-height:43px;gap:7px;padding:5px 9px 5px 5px}
+ .dashboard-profile .profile-avatar{width:32px;height:32px}
+ .dashboard-profile .profile-label{font-size:11px}
+ .dashboard-profile .profile-chevron{display:none}
+}
+@media(max-width:390px){
+ .dashboard-topbar{padding:9px 11px;gap:9px}
+ .topbar-breadcrumb .breadcrumb-parent{font-size:9px}
+ .topbar-breadcrumb strong{font-size:11px}
+ .dashboard-profile{gap:6px;padding-right:7px}
+ .dashboard-profile .profile-label{font-size:10px}
+}
+/* Gestion des commandes : statuts, historique et corbeille */
+.orders-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:28px 0 12px}
+.orders-toolbar h2{font:800 17px Manrope;margin:0 0 6px}
+.orders-toolbar p{font-size:12px;margin:0;line-height:1.6}
+.orders-filters{display:flex;gap:8px;flex-wrap:wrap}
+.orders-filters .btn{padding:9px 13px;font-size:11px}
+.orders-filters .order-view.active{background:var(--green-soft);color:var(--green-dark);border-color:#bde5ce}
+.order-status-select{max-width:160px;min-width:130px;padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:11px}
+.order-actions{white-space:nowrap}
+.order-actions button{display:inline-block;margin:3px 7px 3px 0;font-size:11px}
+.order-actions .restore-order{color:var(--green-dark)}
+.order-actions .permanent-delete{color:#b43d3d}
+.order-history-panel{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.order-history-panel h3{font:700 15px Manrope;margin:0 0 14px}
+@media(max-width:760px){.orders-toolbar{align-items:flex-start;flex-direction:column}.orders-filters{width:100%}.orders-filters .btn{flex:1}.table-wrap table{min-width:760px}}

@@ -13,12 +13,15 @@ function addLegacyEntries(){
  });
  set('order_history',h);
 }
+function toTime(value){
+ const raw=String(value||'');
+ const fr=raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:,?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+ if(fr)return new Date(Number(fr[3]),Number(fr[2])-1,Number(fr[1]),Number(fr[4]||0),Number(fr[5]||0),Number(fr[6]||0)).getTime();
+ const parsed=Date.parse(raw);return Number.isFinite(parsed)?parsed:0;
+}
 function render(){
  addLegacyEntries();
- const rows=get('order_history').slice().sort((a,b)=>{
-  const da=Date.parse(a.date)||0,db=Date.parse(b.date)||0;
-  return db-da;
- });
+ const rows=get('order_history').slice().sort((a,b)=>toTime(b.date)-toTime(a.date));
  host.innerHTML=rows.length?rows.map(h=>'<tr><td>#'+safe(h.orderId)+'</td><td>'+safe(h.customer)+'</td><td><strong>'+safe(h.action)+'</strong></td><td>'+safe(h.detail)+'</td><td>'+safe(h.date)+'</td></tr>').join(''):'<tr><td colspan="5" class="empty-state">Aucune opération enregistrée pour le moment.</td></tr>';
 }
 render();

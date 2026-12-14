@@ -49,7 +49,7 @@ if(document.body.classList.contains('app-page')){
     const s=data.subscription||{};const inferred=s.status==='active'||(s.status==='trialing'&&(!s.ends_at||new Date(s.ends_at)>new Date()));
     const access=typeof data.access==='boolean'?data.access:inferred;
     window.DWC.access=access;window.DWC.subscription=s;
-    const saved=read('profile',{});const profile={business:data.company?.name||'',owner:data.user?.full_name||'',email:data.user?.email||'',...saved};write('profile',profile);
+    const saved=read('profile',{});const profile={business:data.company?.name||'',owner:data.user?.full_name||'',email:data.user?.email||'',...saved};write('profile',profile);window.dispatchEvent(new CustomEvent('dwc:profile-updated',{detail:profile}));
     const name=$('#business-name');if(name)name.textContent=profile.business||'Ma boutique';
     const owner=$('#owner-name');if(owner)owner.textContent=(profile.owner||'commerçant').split(' ')[0];
     accessNotice({...data,access,subscription:s});

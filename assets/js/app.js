@@ -11,6 +11,7 @@ function setupShell(){
  const sidebar=$('.sidebar');if(!sidebar)return;
  if(!sidebar.id)sidebar.id='sidebar';
  const nav=sidebar.querySelector('.side-nav');
+ if(nav&&!nav.querySelector('a[href="history.html"]')){const ordersLink=nav.querySelector('a[href="orders.html"]');const a=document.createElement('a');a.href='history.html';a.textContent='◷  Historique';if(ordersLink)ordersLink.insertAdjacentElement('afterend',a);else nav.appendChild(a)}
  if(nav&&!nav.querySelector('a[href="settings.html"]')){const a=document.createElement('a');a.href='settings.html';a.textContent='⚙  Paramètres';nav.appendChild(a)}
  const logout=sidebar.querySelector('#logout,[data-dwc-logout]');if(logout)logout.setAttribute('data-dwc-logout','');else{const out=document.createElement('button');out.type='button';out.className='sidebar-logout';out.setAttribute('data-dwc-logout','');out.textContent='↪ Déconnexion';sidebar.appendChild(out)}
  const top=$('.app-topbar');if(top){let menu=$('#menu-toggle');if(!menu){menu=document.createElement('button');menu.type='button';menu.id='menu-toggle';menu.className='menu-toggle';menu.setAttribute('aria-label','Ouvrir le menu');menu.textContent='☰';top.prepend(menu)}addLink(top,'subscription.html','Abonnement','subscription-global')}

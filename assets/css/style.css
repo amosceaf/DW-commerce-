@@ -121,7 +121,7 @@ body.app-page{min-height:100vh;background:var(--app-bg);color:var(--text-main);v
 .sidebar{position:fixed;inset:0 auto 0 0;width:250px;padding:25px 18px;background:var(--navy);color:#fff;border:0;box-shadow:8px 0 28px rgba(16,36,58,.07);z-index:30;display:flex;flex-direction:column;overflow-y:auto}
 .sidebar .brand{color:#fff;font:800 18px Manrope,sans-serif;gap:11px;padding:4px 8px}
 .sidebar .brand b{color:#62d6a0}
-.sidebar .brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#1ab779,#0e8254);color:#fff;box-shadow:0 6px 16px #0b704455}
+.sidebar .brand-mark{width:40px;height:40px;flex-basis:40px;border-radius:0;background:transparent url('../img/dw-commerce-mark.svg') center/contain no-repeat;color:transparent;font-size:0;box-shadow:none}
 .workspace{margin:25px 0 20px;background:#ffffff12;border:1px solid #ffffff12;border-radius:12px;padding:12px;color:#fff}
 .workspace-avatar{background:#1b8e64;color:#fff}
 .workspace b{color:#fff;font-size:12px}.workspace small{color:#b7c9d4}
@@ -242,16 +242,3 @@ td:first-child,th:first-child{padding-left:8px}
 }
 @media(max-width:390px){.stats-grid{grid-template-columns:1fr}.theme-options{grid-template-columns:1fr}.app-topbar{font-size:11px}.app-topbar>.subscription-global{font-size:10px;padding:9px}}
 
-/* Logo d'entreprise — DW Commerce */
-.logo-settings{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.company-logo-preview{width:116px;height:116px;flex:0 0 116px;display:grid;place-items:center;overflow:hidden;border:1px dashed var(--border-main);border-radius:16px;background:var(--app-bg);color:var(--green-dark);font:800 30px Manrope}
-.company-logo-preview img{width:100%;height:100%;object-fit:contain;padding:8px}
-.logo-upload-controls{display:flex;align-items:flex-start;flex-direction:column;gap:9px}
-.logo-upload-controls small{color:var(--text-muted);font-size:11px}
-.logo-upload-button{cursor:pointer}
-.logo-remove{color:#bd4b4b;background:transparent;border-color:#efcaca}
-.workspace-avatar.has-company-logo{overflow:hidden;padding:0;background:transparent}
-.workspace-avatar img,.profile-chip .profile-avatar img{width:100%;height:100%;object-fit:contain}
-.workspace-avatar img{padding:3px}
-.profile-chip .profile-avatar{display:inline-grid;place-items:center;width:27px;height:27px;overflow:hidden;vertical-align:middle;padding:0;background:var(--purple-soft);color:var(--purple)}
-@media(max-width:560px){.logo-settings{align-items:flex-start;gap:14px}.company-logo-preview{width:92px;height:92px;flex-basis:92px}}

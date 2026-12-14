@@ -757,3 +757,55 @@ body.landing-page .brand-mark{background:transparent url('../img/dw-commerce-mar
 :root[data-theme="dark"] body.app-page .storefront .store-stock.out-stock{background:#3a2022!important;color:#ffb7b7!important}
 :root[data-theme="dark"] body.app-page .storefront .store-empty{background:#111513!important;border-color:#344239!important}
 @media(max-width:600px){.storefront .product-placeholder{height:145px}.storefront .store-product-info{padding:14px}.storefront .store-product-info h3{font-size:14px}}
+
+
+/* Ma boutique — identité de l'entreprise, lisibilité et thème réellement appliqué */
+.storefront{padding-top:28px;padding-bottom:48px;color:#18231f}
+.store-banner{padding:28px 30px!important;border-radius:20px!important}
+.store-identity{display:flex;align-items:center;gap:18px}
+.store-brand-mark{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:16px;background:#fff;color:#168653;font-size:27px;box-shadow:0 5px 18px #163d2812}
+.store-banner h1{font-size:clamp(25px,4vw,36px)!important;font-weight:850!important;margin:7px 0!important;color:#14251c!important}
+.store-banner p{font-size:14px!important;line-height:1.65!important;color:#42594b!important;margin:0!important}
+.store-company-details{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;padding-top:17px;border-top:1px solid #cbded1}
+.store-company-details>span{display:grid;gap:4px;min-width:150px}
+.store-company-details small{font-size:9px;font-weight:900;letter-spacing:1px;color:#52665a}
+.store-company-details strong,.store-company-details a{font-size:12px;font-weight:750;color:#1e3829;text-decoration:none;overflow-wrap:anywhere}
+.store-tools{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:30px 0 16px}
+.store-tools .eyebrow{display:block;margin-bottom:6px}
+.store-tools h2{font-size:22px!important;font-weight:850!important;color:#17251d!important}
+.store-tools .muted{font-size:12px;font-weight:700;color:#52645a!important}
+.store-product-info h3{font-size:16px!important;line-height:1.4;color:#18231f!important}
+.store-product-price{font-size:18px!important}
+.store-stock{font-size:11px!important}
+.store-empty{color:#203329!important}
+.store-empty h3{color:#17251d!important}
+.store-empty p{color:#52645a!important;line-height:1.7}
+.store-empty .btn{display:inline-flex;margin-top:16px}
+:root[data-theme="dark"] body.app-page{background:#080c09!important;color:#edf5ef!important}
+:root[data-theme="dark"] body.app-page .site-header{background:#080c09!important;color:#f4faf6!important;border-color:#29372f!important}
+:root[data-theme="dark"] body.app-page .site-header .brand,
+:root[data-theme="dark"] body.app-page .site-header .btn-ghost{color:#f4faf6!important}
+:root[data-theme="dark"] body.app-page .site-header .btn-ghost{background:#17221b!important;border-color:#3b5143!important}
+:root[data-theme="dark"] body.app-page .storefront{background:#080c09!important;color:#edf5ef!important}
+:root[data-theme="dark"] body.app-page .storefront .store-banner{background:linear-gradient(125deg,#142b1e,#211b35)!important;border:1px solid #35483b!important}
+:root[data-theme="dark"] body.app-page .storefront .store-brand-mark{background:#203a2a!important;color:#a5edbd!important}
+:root[data-theme="dark"] body.app-page .storefront .store-banner h1,
+:root[data-theme="dark"] body.app-page .storefront .store-tools h2,
+:root[data-theme="dark"] body.app-page .storefront .store-product-info h3,
+:root[data-theme="dark"] body.app-page .storefront .store-empty h3{color:#f4faf6!important}
+:root[data-theme="dark"] body.app-page .storefront .store-banner p,
+:root[data-theme="dark"] body.app-page .storefront .store-tools .muted,
+:root[data-theme="dark"] body.app-page .storefront .store-empty p{color:#c4d2c9!important}
+:root[data-theme="dark"] body.app-page .storefront .store-company-details{border-color:#3a4b40!important}
+:root[data-theme="dark"] body.app-page .storefront .store-company-details small{color:#b3c5b9!important}
+:root[data-theme="dark"] body.app-page .storefront .store-company-details strong,
+:root[data-theme="dark"] body.app-page .storefront .store-company-details a{color:#f0f8f2!important}
+:root[data-theme="dark"] body.app-page .storefront .store-product,
+:root[data-theme="dark"] body.app-page .storefront .store-empty{background:#151d18!important;border-color:#35443a!important;color:#edf5ef!important}
+:root[data-theme="dark"] body.app-page .storefront .product-placeholder{background:linear-gradient(135deg,#1b3c29,#30264a)!important;color:#b0f0c5!important}
+:root[data-theme="dark"] body.app-page .storefront .product-placeholder small{color:#d2e1d7!important}
+:root[data-theme="dark"] body.app-page .storefront .store-product-price{color:#9be9b5!important}
+:root[data-theme="dark"] body.app-page .storefront .store-stock.in-stock{background:#19432c!important;color:#b6f4c9!important}
+:root[data-theme="dark"] body.app-page .storefront .store-stock.out-stock{background:#49272a!important;color:#ffd0d0!important}
+:root[data-theme="dark"] body.app-page .storefront .eyebrow{color:#9be9b5!important}
+@media(max-width:600px){.storefront{padding-top:16px}.store-banner{padding:20px!important}.store-identity{align-items:flex-start;gap:12px}.store-brand-mark{width:46px;height:46px;flex-basis:46px;font-size:22px}.store-company-details{display:grid;grid-template-columns:1fr 1fr}.store-tools{align-items:flex-start;flex-direction:column;gap:7px}.store-tools h2{font-size:19px!important}}

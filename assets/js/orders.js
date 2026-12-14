@@ -19,7 +19,7 @@ f.addEventListener('submit',e=>{
  if(DWC.access===false){DWC.toast('Votre abonnement doit être actif pour créer une commande.');return}
  const d=Object.fromEntries(new FormData(f)),a=get('orders');
  const order={...d,id:DWC.id(),amount:Number(d.amount),status:d.status||'En attente',date:new Date().toLocaleDateString('fr-FR'),createdAt:stamp()};
- a.push(order);set('orders',a);log(order,'Création','Commande créée avec le statut : '+order.status);
+ a.push(order);set('orders',a);log(order,'Création','Commande créée avec le statut : '+order.status);DWC.logActivity('Commande créée','#'+order.id+' · '+order.customer+' · '+DWC.money(order.amount)+' · '+order.status,{category:'Commandes'});
  f.reset();render();DWC.toast('Commande enregistrée.');
 });
 document.addEventListener('change',e=>{
@@ -27,7 +27,7 @@ document.addEventListener('change',e=>{
  const a=get('orders'),i=a.findIndex(o=>String(o.id)===sel.dataset.status);if(i<0)return;
  const old=a[i].status||'En attente';if(old===sel.value)return;
  a[i].status=sel.value;a[i].updatedAt=stamp();set('orders',a);
- log(a[i],'Changement de statut',old+' → '+sel.value);
+ log(a[i],'Changement de statut',old+' → '+sel.value);DWC.logActivity('Statut de commande modifié','#'+a[i].id+' · '+old+' → '+sel.value,{category:'Commandes'});
  DWC.toast('Statut mis à jour : '+sel.value);render();
 });
 document.addEventListener('click',e=>{
@@ -36,18 +36,18 @@ document.addEventListener('click',e=>{
   const id=archive.dataset.archive,a=get('orders'),i=a.findIndex(x=>String(x.id)===id);if(i<0)return;
   const [item]=a.splice(i,1);item.archivedAt=stamp();set('orders',a);
   const bin=get('orders_archive');bin.push(item);set('orders_archive',bin);
-  log(item,'Archivage','Commande déplacée dans les commandes archivées');render();DWC.toast('Commande archivée.');return;
+  log(item,'Archivage','Commande déplacée dans les commandes archivées');DWC.logActivity('Commande archivée','#'+item.id+' · '+item.customer,{category:'Commandes'});render();DWC.toast('Commande archivée.');return;
  }
  const restore=e.target.closest('[data-restore]');if(restore){
   const bin=get('orders_archive'),i=bin.findIndex(x=>String(x.id)===restore.dataset.restore);if(i<0)return;
   const [item]=bin.splice(i,1);delete item.archivedAt;const a=get('orders');a.push(item);
-  set('orders_archive',bin);set('orders',a);log(item,'Restauration','Commande rétablie dans les commandes actives');
+  set('orders_archive',bin);set('orders',a);log(item,'Restauration','Commande rétablie dans les commandes actives');DWC.logActivity('Commande restaurée','#'+item.id+' · '+item.customer,{category:'Commandes'});
   render();DWC.toast('Commande restaurée.');return;
  }
  const purge=e.target.closest('[data-purge]');if(purge){
   if(!confirm('Supprimer définitivement cette commande ? Cette action est irréversible.'))return;
   const bin=get('orders_archive'),i=bin.findIndex(x=>String(x.id)===purge.dataset.purge);if(i<0)return;
-  const [item]=bin.splice(i,1);set('orders_archive',bin);log(item,'Suppression définitive','Commande supprimée des archives');
+  const [item]=bin.splice(i,1);set('orders_archive',bin);log(item,'Suppression définitive','Commande supprimée des archives');DWC.logActivity('Commande supprimée définitivement','#'+item.id+' · '+item.customer,{category:'Commandes'});
   render();DWC.toast('Commande supprimée définitivement.');
  }
 });

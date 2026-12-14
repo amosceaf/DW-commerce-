@@ -5,12 +5,6 @@ const write=(k,v)=>{try{localStorage.setItem('dwc_'+k,JSON.stringify(v));return 
 function notify(message){let el=$('#dwc-toast');if(!el){el=document.createElement('div');el.id='dwc-toast';el.className='dwc-toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}el.textContent=message;el.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('show'),2600)}
 const applyTheme=t=>{const theme=t==='dark'?'dark':'light';document.documentElement.dataset.theme=theme;try{localStorage.setItem('dwc_theme',theme)}catch{}};
 applyTheme(localStorage.getItem('dwc_theme')||'light');
-function paintCompanyIdentity(profile=read('profile',{})){
- const logo=profile.logo||'',initial=(profile.business||'B').trim().charAt(0).toUpperCase()||'B';
- document.querySelectorAll('.workspace-avatar').forEach(el=>{el.innerHTML=logo?'<img alt="" src="'+logo+'">':initial;el.classList.toggle('has-company-logo',!!logo)});
- document.querySelectorAll('.profile-chip span').forEach(el=>{el.classList.add('profile-avatar');el.innerHTML=logo?'<img alt="" src="'+logo+'">':initial});
-}
-paintCompanyIdentity();
 window.DWC={$: $,get:read,set:write,money:n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Number(n)||0)+' FCFA',id:()=>globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2,11).toUpperCase(),api:'https://dw-commerce-api.amosceaf.workers.dev',token:()=>localStorage.getItem('dwc_token'),access:null,subscription:null,applyTheme,toast:notify};
 function addLink(host,href,label,cls){if(!host||host.querySelector('.'+cls))return;const a=document.createElement('a');a.className='btn btn-primary '+cls;a.href=href;a.textContent=label;host.appendChild(a)}
 function setupShell(){
@@ -54,7 +48,7 @@ if(document.body.classList.contains('app-page')){
     const access=typeof data.access==='boolean'?data.access:inferred;
     window.DWC.access=access;window.DWC.subscription=s;
     const saved=read('profile',{});const profile={business:data.company?.name||'',owner:data.user?.full_name||'',email:data.user?.email||'',...saved};write('profile',profile);
-    const name=$('#business-name');if(name)name.textContent=profile.business||'Ma boutique';paintCompanyIdentity(profile);
+    const name=$('#business-name');if(name)name.textContent=profile.business||'Ma boutique';
     const owner=$('#owner-name');if(owner)owner.textContent=(profile.owner||'commerçant').split(' ')[0];
     accessNotice({...data,access,subscription:s});
    })

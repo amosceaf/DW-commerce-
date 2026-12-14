@@ -344,3 +344,105 @@ td:first-child,th:first-child{padding-left:8px}
 /* Logo DW Commerce harmonisé sur le site et les espaces d'accès */
 body.landing-page .brand-mark{background:transparent url('../img/dw-commerce-mark.svg') center/contain no-repeat;color:transparent;box-shadow:none}
 .auth-page-modern .brand-mark{background:transparent url('../img/dw-commerce-mark.svg') center/contain no-repeat;color:transparent;box-shadow:none}
+
+
+/* DW Commerce — finition visuelle du tableau de bord */
+.app-page{background:#f3f6f8;color:#172b25}
+.app-main{min-width:0}
+.app-topbar{height:72px;padding:0 clamp(18px,3vw,42px);box-shadow:0 2px 12px rgba(20,45,35,.025);font-size:13px}
+.dashboard-content{width:100%;max-width:1440px;padding:38px clamp(18px,3vw,44px) 52px}
+.dash-heading{margin-bottom:30px;gap:22px}
+.dash-heading h1{font-size:clamp(25px,2.2vw,32px);letter-spacing:-.8px;margin:12px 0 8px}
+.dash-heading p{font-size:13px;line-height:1.65;margin:0}
+.dash-heading>.btn{min-height:46px;padding:0 20px;border-radius:11px;white-space:nowrap}
+.dashboard-kpis{gap:18px}
+.dashboard-kpis .stat-card{position:relative;isolation:isolate;overflow:hidden;min-height:158px;padding:23px 22px 20px;border:1px solid #e6ede9;border-radius:17px;box-shadow:0 7px 24px rgba(22,55,39,.045);transition:transform .2s,box-shadow .2s}
+.dashboard-kpis .stat-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(22,55,39,.08)}
+.dashboard-kpis .stat-card:after{content:"";position:absolute;z-index:-1;width:112px;height:112px;right:-42px;bottom:-58px;border-radius:50%;background:linear-gradient(145deg,#e9f8f0,#f2edff);opacity:.8}
+.dashboard-kpis .stat-card>span{font-size:12px;font-weight:700;color:#6e7d75;letter-spacing:.1px}
+.dashboard-kpis .stat-card b{font-size:clamp(21px,2vw,28px);letter-spacing:-.8px;margin:19px 0 9px;line-height:1.2;color:#172b25}
+.dashboard-kpis .stat-card small{font-size:11px;line-height:1.5;color:#87938c}
+.dashboard-kpis .stat-card small.positive{color:#138454}
+.kpi-icon{right:19px;top:19px;width:38px;height:38px;border-radius:12px;font-size:19px;box-shadow:0 5px 13px rgba(118,84,216,.08)}
+.sales-section,.analytics-panel{border:1px solid #e5ece8;border-radius:18px;box-shadow:0 8px 26px rgba(22,55,39,.04);background:#fff}
+.sales-section{margin-top:22px;padding:27px 29px 22px}
+.sales-section-head{align-items:center;gap:24px}
+.sales-section-head h2{font-size:21px;letter-spacing:-.4px;margin:9px 0 7px}
+.sales-section-head p{font-size:12px;line-height:1.6}
+.period-select{min-width:180px;gap:8px;font-size:11px}
+.period-select select{min-height:43px;border-radius:11px;padding-left:13px;background:#fbfdfc;border-color:#e3ebe6}
+.chart-legend{margin:27px 0 8px;font-size:12px}
+.chart-legend strong{font-size:19px;letter-spacing:-.3px}
+.sales-chart{min-height:255px;padding-top:8px}
+.sales-chart svg{height:260px;overflow:visible}
+.chart-axis{font-size:10px;fill:#87948d}
+.dashboard-analytics{gap:20px;margin-top:21px}
+.analytics-panel{padding:25px 26px;min-height:260px}
+.panel-head{gap:14px;margin-bottom:13px}
+.panel-head h3{font-size:16px;letter-spacing:-.2px}
+.panel-head p{font-size:11px;line-height:1.5;margin:7px 0 0}
+.panel-head>a{font-size:11px;white-space:nowrap}
+.status-chart-wrap{min-height:190px;gap:clamp(20px,3vw,38px)}
+.orders-donut{width:154px;height:154px;flex-basis:154px;box-shadow:inset 0 0 0 1px #e9efeb}
+.orders-donut:after{inset:19px}
+.orders-donut span{font-size:29px}
+.orders-legend{gap:15px;min-width:130px}
+.legend-row{font-size:12px;gap:10px}
+.legend-row b{font-size:13px}
+.recent-sales-list{padding-top:2px}
+.recent-sale-row{grid-template-columns:38px minmax(0,1fr) auto;gap:13px;padding:15px 0}
+.sale-bullet{width:36px;height:36px;border-radius:11px;font-size:15px}
+.recent-sale-info{gap:6px}
+.recent-sale-info b{font-size:12px}
+.recent-sale-info small{font-size:10px}
+.recent-sale-row>strong{font-size:12px}
+.dashboard-bottom-row{gap:16px;margin-top:20px}
+.dashboard-mini-note{gap:14px;padding:18px 20px;border-color:#e5ece8;border-radius:15px;box-shadow:0 5px 18px rgba(22,55,39,.025)}
+.dashboard-mini-note>span{width:42px;height:42px;border-radius:12px}
+.dashboard-mini-note b{font-size:12px}
+.dashboard-mini-note small{font-size:11px}
+.dashboard-mini-note>a{font-size:12px}
+.dashboard-content>.demo-note{margin-top:22px;padding:12px 15px;border:1px solid #e8eee9;border-radius:10px;background:#f9fbfa;font-size:10px}
+@media(max-width:1050px){
+ .dashboard-content{padding:30px 24px 44px}
+ .dashboard-kpis{gap:13px}
+ .dashboard-kpis .stat-card{padding:20px;min-height:148px}
+ .dashboard-analytics{grid-template-columns:1fr 1fr;gap:14px}
+ .analytics-panel{padding:20px}
+ .status-chart-wrap{gap:16px}
+ .orders-donut{width:130px;height:130px;flex-basis:130px}
+}
+@media(max-width:760px){
+ .dashboard-content{padding:24px 16px 38px}
+ .dash-heading{margin-bottom:22px}
+ .dashboard-kpis{gap:11px}
+ .dashboard-kpis .stat-card{min-height:145px;padding:18px 15px;border-radius:14px}
+ .dashboard-kpis .stat-card>span{font-size:11px;max-width:calc(100% - 35px)}
+ .dashboard-kpis .stat-card b{font-size:clamp(18px,4vw,23px);margin:18px 0 8px}
+ .kpi-icon{width:31px;height:31px;right:13px;top:13px;font-size:15px}
+ .sales-section{margin-top:16px;padding:21px 17px 16px}
+ .sales-section-head{align-items:stretch;gap:17px}
+ .sales-section-head h2{font-size:19px}
+ .period-select{width:100%;min-width:0}
+ .sales-chart{min-height:225px}
+ .sales-chart svg{height:225px}
+ .dashboard-analytics{grid-template-columns:1fr;gap:14px;margin-top:15px}
+ .analytics-panel{min-height:0;padding:20px}
+ .status-chart-wrap{justify-content:center;min-height:175px}
+ .dashboard-bottom-row{grid-template-columns:1fr;gap:11px;margin-top:15px}
+ .dashboard-mini-note{padding:15px}
+}
+@media(max-width:420px){
+ .dashboard-content{padding-left:13px;padding-right:13px}
+ .dashboard-kpis{grid-template-columns:1fr 1fr;gap:9px}
+ .dashboard-kpis .stat-card{min-height:137px;padding:16px 12px}
+ .dashboard-kpis .stat-card b{font-size:17px;letter-spacing:-.5px}
+ .dashboard-kpis .stat-card small{font-size:10px}
+ .status-chart-wrap{gap:15px}
+ .orders-donut{width:118px;height:118px;flex-basis:118px}
+ .orders-donut:after{inset:15px}
+ .orders-legend{min-width:105px;gap:12px}
+ .legend-row{font-size:10px;gap:7px}
+ .legend-row b{font-size:11px}
+ .chart-legend strong{font-size:16px}
+}

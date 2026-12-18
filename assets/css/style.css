@@ -809,3 +809,12 @@ body.landing-page .brand-mark{background:transparent url('../img/dw-commerce-mar
 :root[data-theme="dark"] body.app-page .storefront .store-stock.out-stock{background:#49272a!important;color:#ffd0d0!important}
 :root[data-theme="dark"] body.app-page .storefront .eyebrow{color:#9be9b5!important}
 @media(max-width:600px){.storefront{padding-top:16px}.store-banner{padding:20px!important}.store-identity{align-items:flex-start;gap:12px}.store-brand-mark{width:46px;height:46px;flex-basis:46px;font-size:22px}.store-company-details{display:grid;grid-template-columns:1fr 1fr}.store-tools{align-items:flex-start;flex-direction:column;gap:7px}.store-tools h2{font-size:19px!important}}
+
+/* Gestion des données et édition des fiches */
+.data-management .data-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.data-file-label{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.btn-danger{background:#a8323e!important;color:#fff!important;border:1px solid #a8323e!important}
+.data-help{font-size:11px;line-height:1.65;margin-top:12px}
+#products-list td:last-child,#customers-list td:last-child{white-space:nowrap;min-width:150px}
+#product-form [name],#customer-form [name]{min-width:0}
+@media(max-width:650px){.data-management .data-actions{display:grid;grid-template-columns:1fr}.data-management .data-actions>*{width:100%}}

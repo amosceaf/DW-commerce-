@@ -20,7 +20,27 @@ function setupShell(){
 }
 function closeMenu(){$('#sidebar')?.classList.remove('open');$('#sidebar-scrim')?.classList.remove('visible');document.body.classList.remove('menu-open')}
 function openMenu(){$('#sidebar')?.classList.add('open');$('#sidebar-scrim')?.classList.add('visible');document.body.classList.add('menu-open')}
-function lockMutations(){document.body.classList.add('read-only');document.querySelectorAll('#product-form,#order-form,#customer-form').forEach(f=>{f.querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=true);f.addEventListener('submit',e=>e.preventDefault())});document.querySelectorAll('button[data-id],button[data-del],button[data-mutation],[data-action="mutate"]').forEach(el=>{el.disabled=true;el.setAttribute('aria-disabled','true')})}
+function lockMutations(){
+ document.body.classList.add('read-only','subscription-expired');
+ document.querySelectorAll('form').forEach(f=>{
+  f.querySelectorAll('input,select,textarea,button').forEach(el=>{el.disabled=true});
+  f.addEventListener('submit',e=>e.preventDefault(),{capture:true});
+ });
+ document.querySelectorAll('button,[role="button"],[data-action]').forEach(el=>{
+  if(!el.closest('#dwc-expired-lock')){el.setAttribute('aria-disabled','true');el.disabled=true}
+ });
+ if(location.pathname.endsWith('/subscription.html'))return;
+ if(document.getElementById('dwc-expired-lock'))return;
+ const overlay=document.createElement('div');
+ overlay.id='dwc-expired-lock';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','dwc-expired-title');
+ Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'2147483000',display:'grid',placeItems:'center',padding:'24px',background:'rgba(8,12,10,.97)',color:'#fff',fontFamily:'inherit',textAlign:'center'});
+ const panel=document.createElement('div');
+ Object.assign(panel.style,{width:'min(100%,480px)',padding:'32px',border:'1px solid rgba(255,255,255,.14)',borderRadius:'20px',background:'#111916',boxShadow:'0 24px 80px rgba(0,0,0,.45)'});
+ const title=document.createElement('h1');title.id='dwc-expired-title';title.textContent='Votre abonnement a expiré';Object.assign(title.style,{fontSize:'clamp(22px,4vw,30px)',margin:'0 0 12px'});
+ const desc=document.createElement('p');desc.textContent='Votre espace DW Commerce est temporairement verrouillé. Vos données restent conservées. Renouvelez votre abonnement pour retrouver toutes vos fonctionnalités.';Object.assign(desc.style,{lineHeight:'1.65',color:'#c5d0ca',margin:'0 0 24px'});
+ const link=document.createElement('a');link.href='subscription.html';link.textContent='Renouveler mon abonnement';Object.assign(link.style,{display:'inline-flex',alignItems:'center',justifyContent:'center',padding:'13px 20px',borderRadius:'10px',background:'#79b84a',color:'#081006',fontWeight:'700',textDecoration:'none'});
+ panel.append(title,desc,link);overlay.append(panel);document.body.append(overlay);
+}
 function accessNotice(data){
  const host=$('.dashboard-content')||$('.storefront');if(!host||host.querySelector('.access-notice'))return;
  const s=data.subscription||{};
@@ -53,9 +73,35 @@ if(document.body.classList.contains('app-page')){
     const name=$('#business-name');if(name)name.textContent=profile.business||'Ma boutique';
     const owner=$('#owner-name');if(owner)owner.textContent=(profile.owner||'commerçant').split(' ')[0];
     accessNotice({...data,access,subscription:s});
+    if(access===true&&s.ends_at){
+     const remaining=new Date(s.ends_at).getTime()-Date.now();
+     if(Number.isFinite(remaining))setTimeout(()=>lockMutations(),Math.max(0,remaining));
+    }
+    if(access===false)lockMutations();
    })
    .catch(err=>{console.error('DW Commerce access check:',err);window.DWC.access=false;const host=$('.dashboard-content')||$('.storefront');if(host&&!host.querySelector('.access-notice')){lockMutations();host.insertAdjacentHTML('afterbegin','<div class="access-notice locked-notice"><div><strong>Vérification de votre accès indisponible</strong><span>Actualisez la page ou vérifiez votre connexion avant de modifier vos données.</span></div><a class="btn btn-primary" href="subscription.html">Abonnement</a></div>')}})
  }
+}
+if(document.body.classList.contains('app-page')&&!location.pathname.endsWith('/subscription.html')&&localStorage.getItem('dwc_token')){
+ let checking=false;
+ const refreshAccess=async()=>{
+  if(checking)return;checking=true;
+  try{
+   const token=localStorage.getItem('dwc_token');if(!token)return;
+   const response=await fetch(window.DWC.api+'/api/auth/me',{headers:{Authorization:'Bearer '+token},cache:'no-store'});
+   const data=await response.json().catch(()=>({}));
+   if(response.status===401){localStorage.removeItem('dwc_token');localStorage.removeItem('dwc_profile');location.replace('login.html');return}
+   if(!response.ok||data.access!==true){window.DWC.access=false;lockMutations();return}
+   window.DWC.access=true;window.DWC.subscription=data.subscription||null;
+   if(data.subscription?.ends_at){
+    const remaining=new Date(data.subscription.ends_at).getTime()-Date.now();
+    if(Number.isFinite(remaining)&&remaining<=0){window.DWC.access=false;lockMutations()}
+   }
+  }catch(error){console.error('DW Commerce subscription refresh:',error)}
+  finally{checking=false}
+ };
+ setInterval(refreshAccess,30000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAccess()});
 }
 const year=$('#year');if(year)year.textContent=new Date().getFullYear();
 })();

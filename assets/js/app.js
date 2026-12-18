@@ -20,8 +20,9 @@ function setupShell(){
 }
 function closeMenu(){$('#sidebar')?.classList.remove('open');$('#sidebar-scrim')?.classList.remove('visible');document.body.classList.remove('menu-open')}
 function openMenu(){$('#sidebar')?.classList.add('open');$('#sidebar-scrim')?.classList.add('visible');document.body.classList.add('menu-open')}
-function lockMutations(){
+function lockMutations(reason='expired'){
  document.body.classList.add('read-only','subscription-expired');
+ if(location.pathname.endsWith('/subscription.html'))return;
  document.querySelectorAll('form').forEach(f=>{
   f.querySelectorAll('input,select,textarea,button').forEach(el=>{el.disabled=true});
   f.addEventListener('submit',e=>e.preventDefault(),{capture:true});
@@ -29,15 +30,14 @@ function lockMutations(){
  document.querySelectorAll('button,[role="button"],[data-action]').forEach(el=>{
   if(!el.closest('#dwc-expired-lock')){el.setAttribute('aria-disabled','true');el.disabled=true}
  });
- if(location.pathname.endsWith('/subscription.html'))return;
  if(document.getElementById('dwc-expired-lock'))return;
  const overlay=document.createElement('div');
  overlay.id='dwc-expired-lock';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','dwc-expired-title');
  Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'2147483000',display:'grid',placeItems:'center',padding:'24px',background:'rgba(8,12,10,.97)',color:'#fff',fontFamily:'inherit',textAlign:'center'});
  const panel=document.createElement('div');
  Object.assign(panel.style,{width:'min(100%,480px)',padding:'32px',border:'1px solid rgba(255,255,255,.14)',borderRadius:'20px',background:'#111916',boxShadow:'0 24px 80px rgba(0,0,0,.45)'});
- const title=document.createElement('h1');title.id='dwc-expired-title';title.textContent='Votre abonnement a expiré';Object.assign(title.style,{fontSize:'clamp(22px,4vw,30px)',margin:'0 0 12px'});
- const desc=document.createElement('p');desc.textContent='Votre espace DW Commerce est temporairement verrouillé. Vos données restent conservées. Renouvelez votre abonnement pour retrouver toutes vos fonctionnalités.';Object.assign(desc.style,{lineHeight:'1.65',color:'#c5d0ca',margin:'0 0 24px'});
+ const title=document.createElement('h1');title.id='dwc-expired-title';title.textContent=reason==='unverified'?'Vérification de l’accès indisponible':reason==='pending'?'Abonnement requis':'Votre abonnement a expiré';Object.assign(title.style,{fontSize:'clamp(22px,4vw,30px)',margin:'0 0 12px'});
+ const desc=document.createElement('p');desc.textContent=reason==='unverified'?'Nous ne pouvons pas confirmer votre abonnement pour le moment. Votre espace est verrouillé par sécurité. Vérifiez votre connexion puis actualisez la page. Vos données restent conservées.':reason==='pending'?'Votre espace DW Commerce est verrouillé jusqu’à l’activation d’un abonnement. Vos données restent conservées. Choisissez une formule pour accéder aux fonctionnalités.':'Votre espace DW Commerce est temporairement verrouillé. Vos données restent conservées. Renouvelez votre abonnement pour retrouver toutes vos fonctionnalités.';Object.assign(desc.style,{lineHeight:'1.65',color:'#c5d0ca',margin:'0 0 24px'});
  const link=document.createElement('a');link.href='subscription.html';link.textContent='Renouveler mon abonnement';Object.assign(link.style,{display:'inline-flex',alignItems:'center',justifyContent:'center',padding:'13px 20px',borderRadius:'10px',background:'#79b84a',color:'#081006',fontWeight:'700',textDecoration:'none'});
  panel.append(title,desc,link);overlay.append(panel);document.body.append(overlay);
 }
@@ -77,9 +77,9 @@ if(document.body.classList.contains('app-page')){
      const remaining=new Date(s.ends_at).getTime()-Date.now();
      if(Number.isFinite(remaining))setTimeout(()=>lockMutations(),Math.max(0,remaining));
     }
-    if(access===false)lockMutations();
+    if(access===false)lockMutations(s.status==='expired'?'expired':'pending');
    })
-   .catch(err=>{console.error('DW Commerce access check:',err);window.DWC.access=false;const host=$('.dashboard-content')||$('.storefront');if(host&&!host.querySelector('.access-notice')){lockMutations();host.insertAdjacentHTML('afterbegin','<div class="access-notice locked-notice"><div><strong>Vérification de votre accès indisponible</strong><span>Actualisez la page ou vérifiez votre connexion avant de modifier vos données.</span></div><a class="btn btn-primary" href="subscription.html">Abonnement</a></div>')}})
+   .catch(err=>{console.error('DW Commerce access check:',err);window.DWC.access=false;lockMutations('unverified');const host=$('.dashboard-content')||$('.storefront');if(host&&!host.querySelector('.access-notice')){lockMutations();host.insertAdjacentHTML('afterbegin','<div class="access-notice locked-notice"><div><strong>Vérification de votre accès indisponible</strong><span>Actualisez la page ou vérifiez votre connexion avant de modifier vos données.</span></div><a class="btn btn-primary" href="subscription.html">Abonnement</a></div>')}})
  }
 }
 if(document.body.classList.contains('app-page')&&!location.pathname.endsWith('/subscription.html')&&localStorage.getItem('dwc_token')){
@@ -91,7 +91,7 @@ if(document.body.classList.contains('app-page')&&!location.pathname.endsWith('/s
    const response=await fetch(window.DWC.api+'/api/auth/me',{headers:{Authorization:'Bearer '+token},cache:'no-store'});
    const data=await response.json().catch(()=>({}));
    if(response.status===401){localStorage.removeItem('dwc_token');localStorage.removeItem('dwc_profile');location.replace('login.html');return}
-   if(!response.ok||data.access!==true){window.DWC.access=false;lockMutations();return}
+   if(!response.ok||data.access!==true){window.DWC.access=false;lockMutations(data.subscription?.status==='expired'?'expired':response.ok?'pending':'unverified');return}
    window.DWC.access=true;window.DWC.subscription=data.subscription||null;
    if(data.subscription?.ends_at){
     const remaining=new Date(data.subscription.ends_at).getTime()-Date.now();

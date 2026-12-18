@@ -23,13 +23,17 @@ function openMenu(){$('#sidebar')?.classList.add('open');$('#sidebar-scrim')?.cl
 function lockMutations(reason='expired'){
  document.body.classList.add('read-only','subscription-expired');
  if(location.pathname.endsWith('/subscription.html'))return;
+ const isSettings=location.pathname.endsWith('/settings.html');
  document.querySelectorAll('form').forEach(f=>{
   f.querySelectorAll('input,select,textarea,button').forEach(el=>{el.disabled=true});
   f.addEventListener('submit',e=>e.preventDefault(),{capture:true});
  });
  document.querySelectorAll('button,[role="button"],[data-action]').forEach(el=>{
-  if(!el.closest('#dwc-expired-lock')){el.setAttribute('aria-disabled','true');el.disabled=true}
+  const dataControl=isSettings&&el.closest('.data-management')&&el.id!=='dwc-import';
+  const menuControl=el.id==='menu-toggle'||el.id==='sidebar-scrim';
+  if(!dataControl&&!menuControl&&!el.closest('#dwc-expired-lock')){el.setAttribute('aria-disabled','true');el.disabled=true}
  });
+ if(isSettings)return;
  if(document.getElementById('dwc-expired-lock'))return;
  const overlay=document.createElement('div');
  overlay.id='dwc-expired-lock';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','dwc-expired-title');

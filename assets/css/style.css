@@ -875,3 +875,8 @@ body.auth-page .subscription-shell .subscription-grid .price-card .price-amount 
 body.auth-page .subscription-shell .subscription-grid .price-card button.btn-primary{background:#118453!important;color:#fff!important}
 body.auth-page .subscription-shell .subscription-grid .price-card button.btn-ghost{background:#fff!important;color:#17251e!important;border:1px solid #cbd8cf!important}
 body.auth-page .subscription-shell .subscription-grid .price-card button:disabled{opacity:1!important}
+
+
+/* CTA inférieur : contraste renforcé et accès direct aux abonnements */
+.landing-bottom-cta a.landing-subscription-link,.landing-bottom-cta a.landing-subscription-link:visited{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:50px!important;padding:15px 24px!important;border-radius:10px!important;background:#fff!important;color:#126b45!important;border:2px solid #fff!important;font-size:15px!important;font-weight:800!important;line-height:1.3!important;opacity:1!important;visibility:visible!important;text-shadow:none!important}
+.landing-bottom-cta a.landing-subscription-link:hover{background:#eaf8f1!important;color:#0b5638!important}

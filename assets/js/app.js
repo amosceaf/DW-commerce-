@@ -74,8 +74,13 @@ if(document.body.classList.contains('app-page')){
     const owner=$('#owner-name');if(owner)owner.textContent=(profile.owner||'commerçant').split(' ')[0];
     accessNotice({...data,access,subscription:s});
     if(access===true&&s.ends_at){
-     const remaining=new Date(s.ends_at).getTime()-Date.now();
-     if(Number.isFinite(remaining))setTimeout(()=>lockMutations(),Math.max(0,remaining));
+     const scheduleExpiry=()=>{
+      const remaining=new Date(s.ends_at).getTime()-Date.now();
+      if(!Number.isFinite(remaining))return;
+      if(remaining<=0){window.DWC.access=false;lockMutations('expired');return}
+      setTimeout(scheduleExpiry,Math.min(remaining,2147483647));
+     };
+     scheduleExpiry();
     }
     if(access===false)lockMutations(s.status==='expired'?'expired':'pending');
    })

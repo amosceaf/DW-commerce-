@@ -853,3 +853,25 @@ body.auth-page .subscription-shell>.muted{font-size:14px;line-height:1.65}
 :root[data-theme="dark"] body.app-page .dashboard-content .data-management .btn-ghost{background:#202a23!important;color:#f2f7f4!important;border-color:#536257!important}
 :root[data-theme="dark"] body.app-page .dashboard-content .data-management .btn-danger{background:#a8323e!important;color:#fff!important;border-color:#a8323e!important}
 :root[data-theme="dark"] body.app-page .dashboard-content .data-management .data-help{color:#c7d5cc!important}
+
+
+/* Abonnement : cartes tarifaires forcées en clair, y compris après un thème sombre */
+body.auth-page .subscription-shell .subscription-grid .price-card,
+body.auth-page .subscription-shell .subscription-grid .price-featured{
+ background:#ffffff!important;
+ color:#17251e!important;
+ border:1px solid #d8e4dc!important;
+ box-shadow:0 8px 24px rgba(20,55,35,.08)!important;
+}
+body.auth-page .subscription-shell .subscription-grid .price-card *:not(button):not(button *){
+ color:#17251e!important;
+ opacity:1!important;
+ visibility:visible!important;
+}
+body.auth-page .subscription-shell .subscription-grid .price-card .price-duration{color:#6748b8!important}
+body.auth-page .subscription-shell .subscription-grid .price-card .price-tag{background:#e6f6ed!important;color:#126b45!important}
+body.auth-page .subscription-shell .subscription-grid .price-card .price-tag-purple{background:#f0eaff!important;color:#6040b3!important}
+body.auth-page .subscription-shell .subscription-grid .price-card .price-amount small{color:#52645a!important}
+body.auth-page .subscription-shell .subscription-grid .price-card button.btn-primary{background:#118453!important;color:#fff!important}
+body.auth-page .subscription-shell .subscription-grid .price-card button.btn-ghost{background:#fff!important;color:#17251e!important;border:1px solid #cbd8cf!important}
+body.auth-page .subscription-shell .subscription-grid .price-card button:disabled{opacity:1!important}

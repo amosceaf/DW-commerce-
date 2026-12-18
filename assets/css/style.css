@@ -818,3 +818,38 @@ body.landing-page .brand-mark{background:transparent url('../img/dw-commerce-mar
 #products-list td:last-child,#customers-list td:last-child{white-space:nowrap;min-width:150px}
 #product-form [name],#customer-form [name]{min-width:0}
 @media(max-width:650px){.data-management .data-actions{display:grid;grid-template-columns:1fr}.data-management .data-actions>*{width:100%}}
+
+
+/* Abonnement : contraste fort et lisibilité dans les deux thèmes */
+body.auth-page .subscription-shell{color:#18231f!important;background:#fff!important}
+body.auth-page .subscription-shell h1,
+body.auth-page .subscription-shell h2,
+body.auth-page .subscription-shell h3,
+body.auth-page .subscription-shell .price-amount,
+body.auth-page .subscription-shell .price-duration,
+body.auth-page .subscription-shell .price-card b{color:#18231f!important}
+body.auth-page .subscription-shell p,
+body.auth-page .subscription-shell .muted{color:#52645a!important}
+body.auth-page .subscription-shell .price-card{background:#fff!important;color:#18231f!important;border-color:#dce7df!important}
+body.auth-page .subscription-shell .price-card p{color:#52645a!important}
+body.auth-page .subscription-shell .price-card .price-tag{color:#126b45!important}
+body.auth-page .subscription-shell .subscription-message{color:#126b45!important;font-weight:700}
+body.auth-page .subscription-shell .subscription-actions a{color:#126b45!important}
+body.auth-page .subscription-shell .subscription-actions .btn{color:#18231f!important;border-color:#cbd8cf!important}
+body.auth-page .subscription-shell .subscription-actions .btn-primary{color:#fff!important}
+body.auth-page .subscription-shell button:disabled{opacity:.75;color:#46564c!important}
+body.auth-page .subscription-shell button{min-height:46px}
+body.auth-page .subscription-shell .price-card p,
+body.auth-page .subscription-shell>.muted{font-size:14px;line-height:1.65}
+@media(max-width:600px){body.auth-page .subscription-shell{margin-top:30px}body.auth-page .subscription-shell h1{font-size:25px;line-height:1.25}body.auth-page .subscription-shell .subscription-actions{display:grid;grid-template-columns:1fr}}
+
+/* Gestion des données : accès autorisé même après expiration */
+.data-management{border:2px solid #18a66a!important;scroll-margin-top:20px}
+.data-management h2{font-size:19px!important}
+.data-management .btn-danger{min-height:48px;font-weight:800}
+:root[data-theme="dark"] body.app-page .dashboard-content .data-management,
+:root[data-theme="dark"] body.app-page .dashboard-content .data-management *{color:#eef8f1!important}
+:root[data-theme="dark"] body.app-page .dashboard-content .data-management .btn-primary{background:#168f5b!important;color:#fff!important}
+:root[data-theme="dark"] body.app-page .dashboard-content .data-management .btn-ghost{background:#202a23!important;color:#f2f7f4!important;border-color:#536257!important}
+:root[data-theme="dark"] body.app-page .dashboard-content .data-management .btn-danger{background:#a8323e!important;color:#fff!important;border-color:#a8323e!important}
+:root[data-theme="dark"] body.app-page .dashboard-content .data-management .data-help{color:#c7d5cc!important}

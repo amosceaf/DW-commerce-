@@ -880,3 +880,82 @@ body.auth-page .subscription-shell .subscription-grid .price-card button:disable
 /* CTA inférieur : contraste renforcé et accès direct aux abonnements */
 .landing-bottom-cta a.landing-subscription-link,.landing-bottom-cta a.landing-subscription-link:visited{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:50px!important;padding:15px 24px!important;border-radius:10px!important;background:#fff!important;color:#126b45!important;border:2px solid #fff!important;font-size:15px!important;font-weight:800!important;line-height:1.3!important;opacity:1!important;visibility:visible!important;text-shadow:none!important}
 .landing-bottom-cta a.landing-subscription-link:hover{background:#eaf8f1!important;color:#0b5638!important}
+
+/* Responsive mobile pass — DW Commerce */
+html,body{max-width:100%;overflow-x:hidden}
+body.app-page{width:100%;min-width:0}
+body.app-page .app-main{width:auto;min-width:0;max-width:100%;margin-left:245px}
+body.app-page .app-topbar{min-width:0;gap:10px}
+body.app-page .topbar-breadcrumb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.app-page .dashboard-content{width:100%;min-width:0}
+body.app-page .dashboard-content>*,body.app-page .panel,body.app-page .sales-section,body.app-page .dashboard-analytics>*{min-width:0;max-width:100%}
+body.app-page .sales-chart{min-width:0;max-width:100%;overflow:hidden}
+body.app-page .sales-chart svg{max-width:100%}
+body.app-page .table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+body.app-page table{min-width:620px}
+body.app-page input,body.app-page select,body.app-page textarea{max-width:100%;min-width:0}
+body.app-page .modal,body.app-page .modal-content{max-width:calc(100vw - 24px)}
+body.app-page .modal form{min-width:0}
+body.app-page .modal-actions{display:flex;flex-wrap:wrap;gap:8px}
+body.app-page .modal-actions .btn{flex:1 1 130px}
+body.app-page .dashboard-bottom-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.app-page .dashboard-mini-note{min-width:0;overflow-wrap:anywhere}
+body.app-page .sales-section-head{min-width:0}
+body.app-page .period-select{flex:0 0 auto}
+@media(max-width:760px){
+ body.app-page{overflow-x:hidden}
+ body.app-page .app-main{width:100%;margin-left:0}
+ body.app-page .sidebar{width:min(290px,86vw);max-width:86vw;padding:20px 15px;overflow-y:auto;overscroll-behavior:contain}
+ body.app-page .sidebar-scrim.visible{display:block;position:fixed;inset:0;z-index:25;width:100%;height:100%;border:0;background:rgba(7,18,25,.52);touch-action:manipulation}
+ body.app-page .app-topbar{position:sticky;top:0;z-index:20;height:62px;padding:0 12px;justify-content:flex-start}
+ body.app-page .menu-toggle{display:inline-flex;flex:0 0 40px}
+ body.app-page .app-topbar>.subscription-global{margin-left:auto;white-space:nowrap}
+ body.app-page .dashboard-content{padding:20px 13px 34px}
+ body.app-page .dash-heading{align-items:stretch;flex-direction:column;gap:13px}
+ body.app-page .dash-heading>.btn,body.app-page .dash-heading>a.btn{width:100%}
+ body.app-page .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ body.app-page .stat-card,body.app-page .panel{padding:14px}
+ body.app-page .stat-card b{font-size:clamp(16px,4.4vw,21px);overflow-wrap:anywhere}
+ body.app-page .sales-section{padding:17px 13px 13px}
+ body.app-page .sales-section-head{flex-direction:column;align-items:stretch;gap:12px}
+ body.app-page .period-select{width:100%}
+ body.app-page .period-select select{width:100%}
+ body.app-page .dashboard-analytics{grid-template-columns:1fr;gap:12px}
+ body.app-page .status-chart-wrap{flex-wrap:wrap}
+ body.app-page .dashboard-bottom-row{grid-template-columns:1fr}
+ body.app-page .inline-form{grid-template-columns:1fr}
+ body.app-page .page-toolbar{align-items:stretch;flex-direction:column}
+ body.app-page .page-toolbar>*{max-width:100%}
+ body.app-page .store-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.app-page .data-management .data-actions{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+ body.app-page .dashboard-content{padding-left:10px;padding-right:10px}
+ body.app-page .stats-grid{grid-template-columns:1fr}
+ body.app-page .store-grid{grid-template-columns:1fr}
+ body.app-page .profile-label,body.app-page .profile-chevron{display:none}
+ body.app-page .dashboard-profile{padding:7px}
+ body.app-page .dashboard-profile .profile-avatar{margin:0}
+ body.app-page .app-topbar>.subscription-global{padding:9px 10px;font-size:10px}
+}
+@media(max-width:760px){
+ .landing-header{height:auto;min-height:68px;padding:12px 15px;gap:10px;flex-wrap:wrap}
+ .landing-header .landing-nav{display:none}
+ .landing-header .header-actions{margin-left:auto;gap:7px}
+ .landing-header .header-actions .btn{padding:10px 11px;font-size:11px}
+ .landing-hero{width:calc(100% - 32px);grid-template-columns:1fr;gap:24px;padding:45px 0 35px;min-height:0}
+ .landing-content h1{font-size:clamp(38px,10vw,54px);letter-spacing:-2px}
+ .landing-content>p{font-size:14px}
+ .landing-art{height:340px;transform:scale(.88);transform-origin:top center;margin-bottom:-35px}
+ .landing-benefits{width:calc(100% - 32px);grid-template-columns:1fr;gap:24px;padding:40px 0}
+ .benefit-list{gap:10px}
+ .landing-bottom-cta{margin:35px 16px;padding:25px;gap:18px;align-items:flex-start;flex-direction:column}
+ .landing-bottom-cta .btn{width:100%}
+ .landing-footer{gap:12px;flex-wrap:wrap;padding:20px 16px}
+}
+@media(max-width:380px){
+ .landing-header .brand{font-size:16px}
+ .landing-header .header-actions .btn{padding:9px;font-size:10px}
+ .landing-art{transform:scale(.78);margin-bottom:-65px}
+ .landing-trust{flex-wrap:wrap}
+}

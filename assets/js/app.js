@@ -3,8 +3,8 @@ const $=s=>document.querySelector(s);
 const tenantKey=()=>String(localStorage.getItem('dwc_active_tenant')||'').trim();
 const storageKey=k=>{const tenant=tenantKey();return tenant?'dwc_tenant_'+tenant+'_'+k:null};
 const workspaceKeys=['products','products_trash','customers','customers_trash','orders','orders_archive','order_history','activity_log','profile'];
-let workspaceSyncReady=false;const pendingWrites=new Map();let resolveReady;const ready=new Promise(resolve=>{resolveReady=resolve});
-function syncWorkspace(k,v){if(!workspaceKeys.includes(k))return;const token=localStorage.getItem('dwc_token');if(!token)return;const previous=pendingWrites.get(k)||Promise.resolve();const next=previous.catch(()=>{}).then(async()=>{const r=await fetch('https://dw-commerce-api.amosceaf.workers.dev/api/workspace/'+encodeURIComponent(k),{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({payload:v})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Enregistrement serveur impossible');return data}).catch(err=>{console.error('DW Commerce sync:',err);notify('Synchronisation serveur impossible. Vérifiez votre connexion.');});pendingWrites.set(k,next);return next}
+let workspaceSyncReady=false;const pendingWrites=new Map(),workspaceVersions={};let resolveReady;const ready=new Promise(resolve=>{resolveReady=resolve});
+function syncWorkspace(k,v){if(!workspaceKeys.includes(k)||window.DWC?.access===false)return;const token=localStorage.getItem('dwc_token');if(!token)return;const previous=pendingWrites.get(k)||Promise.resolve();const next=previous.catch(()=>{}).then(async()=>{const r=await fetch('https://dw-commerce-api.amosceaf.workers.dev/api/workspace/'+encodeURIComponent(k),{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({payload:v,version:workspaceVersions[k]||0})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Enregistrement serveur impossible');workspaceVersions[k]=Number(data.version||0);return data}).catch(err=>{console.error('DW Commerce sync:',err);notify('Synchronisation serveur impossible. Vérifiez votre connexion.');});pendingWrites.set(k,next);return next}
 const read=(k,fallback=[])=>{try{const key=storageKey(k);if(!key)return fallback;const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
 const write=(k,v)=>{try{const key=storageKey(k);if(!key)return false;localStorage.setItem(key,JSON.stringify(v));if(workspaceSyncReady)syncWorkspace(k,v);return true}catch(e){console.error('DW Commerce storage',e);notify('Enregistrement impossible sur cet appareil.');return false}};
 function notify(message){let el=$('#dwc-toast');if(!el){el=document.createElement('div');el.id='dwc-toast';el.className='dwc-toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}el.textContent=message;el.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('show'),2600)}
@@ -84,16 +84,17 @@ if(document.body.classList.contains('app-page')){
     const workspaceResponse=await fetch(window.DWC.api+'/api/workspace',{headers:{Authorization:'Bearer '+token},cache:'no-store'});
     const workspaceData=await workspaceResponse.json().catch(()=>({}));
     if(!workspaceResponse.ok)throw new Error(workspaceData.error||'Chargement de vos données impossible.');
-    const remote=workspaceData.workspace&&typeof workspaceData.workspace==='object'?workspaceData.workspace:{};
+    const remote=workspaceData.workspace&&typeof workspaceData.workspace==='object'?workspaceData.workspace:{};const remoteVersions=workspaceData.versions&&typeof workspaceData.versions==='object'?workspaceData.versions:{};
     workspaceSyncReady=false;
     for(const key of workspaceKeys){
+     workspaceVersions[key]=Number(remoteVersions[key]||0);
      if(Object.prototype.hasOwnProperty.call(remote,key)){const localKey=storageKey(key);if(localKey)localStorage.setItem(localKey,JSON.stringify(remote[key]));}
      else if(access===true){
       const local=read(key,key==='profile'?{}:[]);
       const hasData=key==='profile'?local&&typeof local==='object'&&Object.keys(local).length>0:Array.isArray(local)&&local.length>0;
       if(hasData){
-       const migrated=await fetch(window.DWC.api+'/api/workspace/'+encodeURIComponent(key),{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({payload:local})});
-       const result=await migrated.json().catch(()=>({}));if(!migrated.ok)throw new Error(result.error||'Migration des données locales impossible.');
+       const migrated=await fetch(window.DWC.api+'/api/workspace/'+encodeURIComponent(key),{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({payload:local,version:0})});
+       const result=await migrated.json().catch(()=>({}));if(!migrated.ok)throw new Error(result.error||'Migration des données locales impossible.');workspaceVersions[key]=Number(result.version||0);
       }
      }
     }

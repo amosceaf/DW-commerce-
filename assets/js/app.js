@@ -1,7 +1,9 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s);
-const read=(k,fallback=[])=>{try{const v=JSON.parse(localStorage.getItem('dwc_'+k));return v??fallback}catch{return fallback}};
-const write=(k,v)=>{try{localStorage.setItem('dwc_'+k,JSON.stringify(v));return true}catch(e){console.error('DW Commerce storage',e);notify('Enregistrement impossible sur cet appareil.');return false}};
+const tenantKey=()=>String(localStorage.getItem('dwc_active_tenant')||'').trim();
+const storageKey=k=>{const tenant=tenantKey();return tenant?'dwc_tenant_'+tenant+'_'+k:null};
+const read=(k,fallback=[])=>{try{const key=storageKey(k);if(!key)return fallback;const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
+const write=(k,v)=>{try{const key=storageKey(k);if(!key)return false;localStorage.setItem(key,JSON.stringify(v));return true}catch(e){console.error('DW Commerce storage',e);notify('Enregistrement impossible sur cet appareil.');return false}};
 function notify(message){let el=$('#dwc-toast');if(!el){el=document.createElement('div');el.id='dwc-toast';el.className='dwc-toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}el.textContent=message;el.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('show'),2600)}
 const applyTheme=t=>{const theme=t==='dark'?'dark':'light';document.documentElement.dataset.theme=theme;try{localStorage.setItem('dwc_theme',theme)}catch{}};
 applyTheme(localStorage.getItem('dwc_theme')||'light');
@@ -73,7 +75,12 @@ if(document.body.classList.contains('app-page')){
     const s=data.subscription||{};const inferred=s.status==='active'||(s.status==='trialing'&&(!s.ends_at||new Date(s.ends_at)>new Date()));
     const access=typeof data.access==='boolean'?data.access:inferred;
     window.DWC.access=access;window.DWC.subscription=s;
-    const saved=read('profile',{});const profile={business:data.company?.name||'',owner:data.user?.full_name||'',email:data.user?.email||'',...saved};write('profile',profile);window.dispatchEvent(new CustomEvent('dwc:profile-updated',{detail:profile}));
+    const serverTenant=String(data.company?.id||'');
+    if(!serverTenant){throw new Error('Identifiant de votre espace introuvable.');}
+    if(tenantKey()!==serverTenant){localStorage.setItem('dwc_active_tenant',serverTenant);location.reload();return;}
+    const saved=read('profile',{});
+    const profile={...saved,business:data.company?.name||'',owner:data.user?.full_name||'',email:data.user?.email||''};
+    write('profile',profile);window.dispatchEvent(new CustomEvent('dwc:profile-updated',{detail:profile}));
     const name=$('#business-name');if(name)name.textContent=profile.business||'Ma boutique';
     const owner=$('#owner-name');if(owner)owner.textContent=(profile.owner||'commerçant').split(' ')[0];
     accessNotice({...data,access,subscription:s});

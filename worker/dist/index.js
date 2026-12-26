@@ -7698,7 +7698,9 @@ const workspaceKeys=new Set(["products","products_trash","customers","customers_
 app.get("/api/workspace",async c=>{
  const id=await identity(c);if(!id)return json(c,{error:"Session invalide."},401);
  try{
-  const rows=await sqlFor(c.env).query("SELECT data_key,payload,version,updated_at FROM commerce.workspace_data WHERE company_id=$1",[id.company]);
+  const db=sqlFor(c.env),access=await db.query("SELECT 1 FROM commerce.subscriptions WHERE company_id=$1 AND status IN ('active','trialing') AND starts_at<=now() AND (ends_at IS NULL OR ends_at>now()) LIMIT 1",[id.company]);
+  if(!access.length)return json(c,{error:"Un abonnement actif est requis pour accéder aux données.",code:"SUBSCRIPTION_REQUIRED"},402);
+  const rows=await db.query("SELECT data_key,payload,version,updated_at FROM commerce.workspace_data WHERE company_id=$1",[id.company]);
   const workspace={},versions={};for(const row of rows){workspace[row.data_key]=row.payload;versions[row.data_key]=Number(row.version);}
   return json(c,{workspace,versions});
  }catch(e){console.error("DWC_WORKSPACE_READ",e);return json(c,{error:"Chargement des données impossible."},503);}

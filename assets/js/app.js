@@ -81,14 +81,14 @@ if(document.body.classList.contains('app-page')){
     const serverTenant=String(data.company?.id||'');
     if(!serverTenant){throw new Error('Identifiant de votre espace introuvable.');}
     if(tenantKey()!==serverTenant){localStorage.setItem('dwc_active_tenant',serverTenant);resolveReady(false);location.reload();return;}
-    const workspaceResponse=await fetch(window.DWC.api+'/api/workspace',{headers:{Authorization:'Bearer '+token},cache:'no-store'});
-    const workspaceData=await workspaceResponse.json().catch(()=>({}));
-    if(!workspaceResponse.ok)throw new Error(workspaceData.error||'Chargement de vos données impossible.');
+    const workspaceResponse=access===true?await fetch(window.DWC.api+'/api/workspace',{headers:{Authorization:'Bearer '+token},cache:'no-store'}):null;
+    const workspaceData=workspaceResponse?await workspaceResponse.json().catch(()=>({})):{workspace:{},versions:{}};
+    if(workspaceResponse&&!workspaceResponse.ok)throw new Error(workspaceData.error||'Chargement de vos données impossible.');
     const remote=workspaceData.workspace&&typeof workspaceData.workspace==='object'?workspaceData.workspace:{};const remoteVersions=workspaceData.versions&&typeof workspaceData.versions==='object'?workspaceData.versions:{};
     workspaceSyncReady=false;
     for(const key of workspaceKeys){
      workspaceVersions[key]=Number(remoteVersions[key]||0);
-     if(Object.prototype.hasOwnProperty.call(remote,key)){const localKey=storageKey(key);if(localKey)localStorage.setItem(localKey,JSON.stringify(remote[key]));}
+     if(access===true&&Object.prototype.hasOwnProperty.call(remote,key)){const localKey=storageKey(key);if(localKey)localStorage.setItem(localKey,JSON.stringify(remote[key]));}
      else if(access===true){
       const local=read(key,key==='profile'?{}:[]);
       const hasData=key==='profile'?local&&typeof local==='object'&&Object.keys(local).length>0:Array.isArray(local)&&local.length>0;
@@ -96,7 +96,7 @@ if(document.body.classList.contains('app-page')){
        const migrated=await fetch(window.DWC.api+'/api/workspace/'+encodeURIComponent(key),{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({payload:local,version:0})});
        const result=await migrated.json().catch(()=>({}));if(!migrated.ok)throw new Error(result.error||'Migration des données locales impossible.');workspaceVersions[key]=Number(result.version||0);
       }
-     }
+     }else{const localKey=storageKey(key);if(localKey)localStorage.removeItem(localKey);}
     }
     workspaceSyncReady=true;
     const saved=read('profile',{});

@@ -1,4 +1,4 @@
-(()=>{'use strict';
+DWC.ready.then(()=>{if(DWC.readyOk===false)return;'use strict';
 const host=document.querySelector('#history-content'),form=document.querySelector('#activity-note-form'),filter=document.querySelector('#history-filter'),weekSelect=document.querySelector('#week-filter'),weekWrap=document.querySelector('#week-filter-wrap'),count=document.querySelector('#history-count');
 if(!host)return;
 const get=k=>DWC.get(k,[]),set=(k,v)=>DWC.set(k,v),safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -31,4 +31,4 @@ host.addEventListener('click',e=>{
  const week=e.target.closest('[data-week]');if(week){const key=week.dataset.week;if(!confirm('Envoyer toutes les activités de '+key+' dans la corbeille ? Tu pourras les restaurer.'))return;const a=get('activity_log');a.forEach(x=>{if(!x.deletedAt&&weekInfo(x.createdAt).key===key)x.deletedAt=new Date().toISOString()});set('activity_log',a);render();DWC.toast('Semaine déplacée dans la corbeille.')}
 });
 render();
-})();
+});

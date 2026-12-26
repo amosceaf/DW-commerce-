@@ -67,3 +67,9 @@ Ne jamais exposer de chaîne de connexion Neon, mot de passe ou clé privée dan
 - Création atomique du compte, de l'entreprise et de l'adhésion propriétaire.
 - Connexion au flux SaaS Pay de Digital World avec vérification serveur des retours et idempotence.
 - Isolation des données de chaque entreprise côté serveur avant toute mise en production.
+
+
+## Worker Cloudflare
+- Le bundle `worker/dist/index.js` est une copie de référence du script `dw-commerce-api` actuellement déployé, avec les routes multi-tenant et les contrôles d'adhésion.
+- C'est un artefact compilé (dépendances Hono incluses), pas le code source modulaire à éditer directement.
+- Les secrets `DATABASE_URL` et `JWT_SECRET` restent exclusivement dans les bindings Cloudflare et ne sont pas stockés dans Git.

@@ -2,13 +2,16 @@
 const $=s=>document.querySelector(s);
 const tenantKey=()=>String(localStorage.getItem('dwc_active_tenant')||'').trim();
 const storageKey=k=>{const tenant=tenantKey();return tenant?'dwc_tenant_'+tenant+'_'+k:null};
+const workspaceKeys=['products','products_trash','customers','customers_trash','orders','orders_archive','order_history','activity_log','profile'];
+let workspaceSyncReady=false;const pendingWrites=new Map();let resolveReady;const ready=new Promise(resolve=>{resolveReady=resolve});
+function syncWorkspace(k,v){if(!workspaceKeys.includes(k))return;const token=localStorage.getItem('dwc_token');if(!token)return;const previous=pendingWrites.get(k)||Promise.resolve();const next=previous.catch(()=>{}).then(async()=>{const r=await fetch('https://dw-commerce-api.amosceaf.workers.dev/api/workspace/'+encodeURIComponent(k),{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({payload:v})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Enregistrement serveur impossible');return data}).catch(err=>{console.error('DW Commerce sync:',err);notify('Synchronisation serveur impossible. Vérifiez votre connexion.');});pendingWrites.set(k,next);return next}
 const read=(k,fallback=[])=>{try{const key=storageKey(k);if(!key)return fallback;const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
-const write=(k,v)=>{try{const key=storageKey(k);if(!key)return false;localStorage.setItem(key,JSON.stringify(v));return true}catch(e){console.error('DW Commerce storage',e);notify('Enregistrement impossible sur cet appareil.');return false}};
+const write=(k,v)=>{try{const key=storageKey(k);if(!key)return false;localStorage.setItem(key,JSON.stringify(v));if(workspaceSyncReady)syncWorkspace(k,v);return true}catch(e){console.error('DW Commerce storage',e);notify('Enregistrement impossible sur cet appareil.');return false}};
 function notify(message){let el=$('#dwc-toast');if(!el){el=document.createElement('div');el.id='dwc-toast';el.className='dwc-toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}el.textContent=message;el.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('show'),2600)}
 const applyTheme=t=>{const theme=t==='dark'?'dark':'light';document.documentElement.dataset.theme=theme;try{localStorage.setItem('dwc_theme',theme)}catch{}};
 applyTheme(localStorage.getItem('dwc_theme')||'light');
 function logActivity(action,detail,meta={}){const entries=read('activity_log',[]);entries.unshift({id:globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2),action:String(action||'Action'),detail:String(detail||''),category:meta.category||'Général',createdAt:new Date().toISOString(),weekKey:(()=>{const d=new Date();const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));x.setUTCDate(x.getUTCDate()+4-(x.getUTCDay()||7));const y=new Date(Date.UTC(x.getUTCFullYear(),0,1));return x.getUTCFullYear()+'-S'+String(Math.ceil((((x-y)/86400000)+1)/7)).padStart(2,'0')})()});write('activity_log',entries);return entries[0]}
-window.DWC={$: $,get:read,set:write,logActivity,money:n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Number(n)||0)+' FCFA',id:()=>globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2,11).toUpperCase(),api:'https://dw-commerce-api.amosceaf.workers.dev',token:()=>localStorage.getItem('dwc_token'),access:null,subscription:null,applyTheme,toast:notify};
+window.DWC={$: $,get:read,set:write,ready,readyOk:null,logActivity,money:n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Number(n)||0)+' FCFA',id:()=>globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2,11).toUpperCase(),api:'https://dw-commerce-api.amosceaf.workers.dev',token:()=>localStorage.getItem('dwc_token'),access:null,subscription:null,applyTheme,toast:notify};
 function addLink(host,href,label,cls){if(!host||host.querySelector('.'+cls))return;const a=document.createElement('a');a.className='btn btn-primary '+cls;a.href=href;a.textContent=label;host.appendChild(a)}
 function setupShell(){
  const sidebar=$('.sidebar');if(!sidebar)return;
@@ -71,13 +74,30 @@ if(document.body.classList.contains('app-page')){
  else{
   fetch(window.DWC.api+'/api/auth/me',{headers:{Authorization:'Bearer '+token},cache:'no-store'})
    .then(async r=>{const data=await r.json().catch(()=>({}));if(r.status===401){localStorage.removeItem('dwc_token');location.replace('login.html');throw new Error('Session expirée')}if(!r.ok)throw new Error(data.error||'Vérification du compte impossible');return data})
-   .then(data=>{
+   .then(async data=>{
     const s=data.subscription||{};const inferred=s.status==='active'||(s.status==='trialing'&&(!s.ends_at||new Date(s.ends_at)>new Date()));
     const access=typeof data.access==='boolean'?data.access:inferred;
     window.DWC.access=access;window.DWC.subscription=s;
     const serverTenant=String(data.company?.id||'');
     if(!serverTenant){throw new Error('Identifiant de votre espace introuvable.');}
-    if(tenantKey()!==serverTenant){localStorage.setItem('dwc_active_tenant',serverTenant);location.reload();return;}
+    if(tenantKey()!==serverTenant){localStorage.setItem('dwc_active_tenant',serverTenant);resolveReady(false);location.reload();return;}
+    const workspaceResponse=await fetch(window.DWC.api+'/api/workspace',{headers:{Authorization:'Bearer '+token},cache:'no-store'});
+    const workspaceData=await workspaceResponse.json().catch(()=>({}));
+    if(!workspaceResponse.ok)throw new Error(workspaceData.error||'Chargement de vos données impossible.');
+    const remote=workspaceData.workspace&&typeof workspaceData.workspace==='object'?workspaceData.workspace:{};
+    workspaceSyncReady=false;
+    for(const key of workspaceKeys){
+     if(Object.prototype.hasOwnProperty.call(remote,key)){const localKey=storageKey(key);if(localKey)localStorage.setItem(localKey,JSON.stringify(remote[key]));}
+     else if(access===true){
+      const local=read(key,key==='profile'?{}:[]);
+      const hasData=key==='profile'?local&&typeof local==='object'&&Object.keys(local).length>0:Array.isArray(local)&&local.length>0;
+      if(hasData){
+       const migrated=await fetch(window.DWC.api+'/api/workspace/'+encodeURIComponent(key),{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({payload:local})});
+       const result=await migrated.json().catch(()=>({}));if(!migrated.ok)throw new Error(result.error||'Migration des données locales impossible.');
+      }
+     }
+    }
+    workspaceSyncReady=true;
     const saved=read('profile',{});
     const profile={...saved,business:data.company?.name||'',owner:data.user?.full_name||'',email:data.user?.email||''};
     write('profile',profile);window.dispatchEvent(new CustomEvent('dwc:profile-updated',{detail:profile}));
@@ -94,8 +114,9 @@ if(document.body.classList.contains('app-page')){
      scheduleExpiry();
     }
     if(access===false)lockMutations(s.status==='expired'?'expired':'pending');
+    window.DWC.readyOk=true;resolveReady(true);
    })
-   .catch(err=>{console.error('DW Commerce access check:',err);window.DWC.access=false;lockMutations('unverified');const host=$('.dashboard-content')||$('.storefront');if(host&&!host.querySelector('.access-notice')){lockMutations();host.insertAdjacentHTML('afterbegin','<div class="access-notice locked-notice"><div><strong>Vérification de votre accès indisponible</strong><span>Actualisez la page ou vérifiez votre connexion avant de modifier vos données.</span></div><a class="btn btn-primary" href="subscription.html">Abonnement</a></div>')}})
+   .catch(err=>{console.error('DW Commerce access check:',err);workspaceSyncReady=false;window.DWC.readyOk=false;resolveReady(false);window.DWC.access=false;lockMutations('unverified');const host=$('.dashboard-content')||$('.storefront');if(host&&!host.querySelector('.access-notice')){lockMutations();host.insertAdjacentHTML('afterbegin','<div class="access-notice locked-notice"><div><strong>Vérification de votre accès indisponible</strong><span>Actualisez la page ou vérifiez votre connexion avant de modifier vos données.</span></div><a class="btn btn-primary" href="subscription.html">Abonnement</a></div>')}})
  }
 }
 if(document.body.classList.contains('app-page')&&!location.pathname.endsWith('/subscription.html')&&localStorage.getItem('dwc_token')){
@@ -120,4 +141,5 @@ if(document.body.classList.contains('app-page')&&!location.pathname.endsWith('/s
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAccess()});
 }
 const year=$('#year');if(year)year.textContent=new Date().getFullYear();
+if(!document.body.classList.contains('app-page')){window.DWC.readyOk=true;resolveReady(true)}
 })();

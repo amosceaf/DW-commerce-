@@ -42,12 +42,12 @@ function lockMutations(reason='expired'){
  if(document.getElementById('dwc-expired-lock'))return;
  const overlay=document.createElement('div');
  overlay.id='dwc-expired-lock';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','dwc-expired-title');
- Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'2147483000',display:'grid',placeItems:'center',padding:'24px',background:'rgba(8,12,10,.97)',color:'#fff',fontFamily:'inherit',textAlign:'center'});
+ Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'2147483000',display:'grid',placeItems:'center',padding:'24px',background:'rgba(8,12,10,.58)',backdropFilter:'blur(3px)',WebkitBackdropFilter:'blur(3px)',color:'#fff',fontFamily:'inherit',textAlign:'center'});
  const panel=document.createElement('div');
  Object.assign(panel.style,{width:'min(100%,480px)',padding:'32px',border:'1px solid rgba(255,255,255,.14)',borderRadius:'20px',background:'#111916',boxShadow:'0 24px 80px rgba(0,0,0,.45)'});
  const title=document.createElement('h1');title.id='dwc-expired-title';title.textContent=reason==='unverified'?'Vérification de l’accès indisponible':reason==='pending'?'Abonnement requis':'Votre abonnement a expiré';Object.assign(title.style,{fontSize:'clamp(22px,4vw,30px)',margin:'0 0 12px'});
  const desc=document.createElement('p');desc.textContent=reason==='unverified'?'Nous ne pouvons pas confirmer votre abonnement pour le moment. Votre espace est verrouillé par sécurité. Vérifiez votre connexion puis actualisez la page. Vos données restent conservées.':reason==='pending'?'Votre espace DW Commerce est verrouillé jusqu’à l’activation d’un abonnement. Vos données restent conservées. Choisissez une formule pour accéder aux fonctionnalités.':'Votre espace DW Commerce est temporairement verrouillé. Vos données restent conservées. Renouvelez votre abonnement pour retrouver toutes vos fonctionnalités.';Object.assign(desc.style,{lineHeight:'1.65',color:'#c5d0ca',margin:'0 0 24px'});
- const link=document.createElement('a');link.href='subscription.html';link.textContent='Renouveler mon abonnement';Object.assign(link.style,{display:'inline-flex',alignItems:'center',justifyContent:'center',padding:'13px 20px',borderRadius:'10px',background:'#79b84a',color:'#081006',fontWeight:'700',textDecoration:'none'});
+ const link=document.createElement('a');link.href='subscription.html';link.textContent='Essayer gratuitement ou choisir une formule';Object.assign(link.style,{display:'inline-flex',alignItems:'center',justifyContent:'center',padding:'13px 20px',borderRadius:'10px',background:'#79b84a',color:'#081006',fontWeight:'700',textDecoration:'none'});
  panel.append(title,desc,link);overlay.append(panel);document.body.append(overlay);
 }
 function accessNotice(data){

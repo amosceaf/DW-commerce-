@@ -1,4 +1,4 @@
-(()=>{'use strict';
+DWC.ready.then(()=>{if(DWC.readyOk===false)return;'use strict';
 const p=DWC.get('profile',{}),products=DWC.get('products'),orders=DWC.get('orders'),customers=DWC.get('customers');
 const $=s=>document.querySelector(s),safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const name=$('#business-name');if(name)name.textContent=p.business||'Ma boutique';
@@ -14,4 +14,4 @@ function renderStatus(){const counts={};orders.forEach(o=>{const s=o.status||'En
 function renderRecent(){const host=$('#recent-activity');if(!host)return;const recent=valid.slice().reverse().slice(0,5);host.innerHTML=recent.length?recent.map(o=>'<div class="recent-sale-row"><span class="sale-bullet">↗</span><div class="recent-sale-info"><b>Commande #'+safe(o.id)+'</b><small>'+safe(o.customer||'Client')+' · '+safe(o.date||'Date non précisée')+'</small></div><strong>'+DWC.money(o.amount)+'</strong></div>').join(''):'<div class="chart-empty">Aucune vente enregistrée pour le moment.</div>'}
 const period=$('#sales-period');if(period)period.addEventListener('change',()=>renderSales(Number(period.value)||30));renderSales(30);renderStatus();renderRecent();
 $('#logout')?.addEventListener('click',()=>{localStorage.removeItem('dwc_token');localStorage.removeItem('dwc_profile');location.href='login.html'});
-})();
+});

@@ -1,4 +1,4 @@
-(()=>{'use strict';
+DWC.ready.then(()=>{if(DWC.readyOk===false)return;'use strict';
 const f=document.querySelector('#order-form'),l=document.querySelector('#orders-list');if(!f||!l)return;
 const $=s=>document.querySelector(s),safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const statuses=['En attente','Confirmée','En préparation','Expédiée','Livrée','Annulée'];
@@ -97,4 +97,4 @@ document.addEventListener('click',e=>{
  }
 });
 fillProducts();render();
-})();
+});

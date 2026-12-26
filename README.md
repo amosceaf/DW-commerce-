@@ -29,13 +29,19 @@ Plateforme SaaS de gestion commerciale et de boutiques en ligne.
 ## État actuel
 L'inscription, la connexion et le parcours d'abonnement sont raccordés au backend. Les modules métier (produits, clients, commandes, stocks et rapports) restent encore en stockage local de démonstration et doivent être synchronisés avec Neon avant une ouverture commerciale complète.
 
-## Étapes obligatoires avant production
-1. Créer une API/backend sécurisé connecté au projet Neon existant.
-2. Mettre en place une authentification robuste, sessions et rôles.
-3. Appliquer l'isolation stricte des données par entreprise (tenant) côté serveur et en base.
-4. Activer les politiques RLS / contrôles d'accès et valider chaque requête.
-5. Connecter le paiement des abonnements SaaS séparément du paiement des commandes.
-6. Finaliser les pages Stock, Rapports et Paramètres, puis les tests fonctionnels et déploiement.
+## Isolation multi-entreprise — déploiement du 26 décembre 2026
+- La table `commerce.workspace_data` conserve les jeux de données de l'interface sous une clé composée `(company_id, data_key)`.
+- Le Worker `dw-commerce-api` vérifie le JWT puis revalide à chaque requête l'existence de l'utilisateur actif, de son adhésion à l'entreprise et de l'état actif de l'entreprise.
+- Les routes `/api/workspace` et `/api/workspace/:key` ne prennent jamais `company_id` depuis le navigateur : elles utilisent exclusivement l'identifiant signé dans le JWT et confirmé par la base.
+- Les écritures exigent un abonnement `active` ou `trialing`; les lectures restent disponibles pour préserver l'accès aux données d'un espace en attente/expiré.
+- Le front-end attend la synchronisation initiale avant d'afficher les modules métier et migre les anciennes données locales vers le serveur lorsqu'aucune version serveur n'existe encore pour ce tenant.
+- Les données d'un tenant restent mises en cache dans le navigateur sous une clé incluant son identifiant d'entreprise ; ce cache n'est pas une frontière de sécurité.
+
+## Vérifications restantes avant ouverture commerciale
+1. Effectuer des tests réels avec deux comptes de deux entreprises différentes pour vérifier l'absence totale de lecture/écriture croisée.
+2. Vérifier le flux complet de création de commande et les mises à jour de stock après synchronisation.
+3. Vérifier l'import de données locales d'anciens comptes et les sauvegardes/restaurations tenant-scopées.
+4. Prévoir ensuite la migration progressive des données JSONB vers les tables métier relationnelles existantes si des rapports SQL avancés ou de forts volumes le nécessitent.
 
 Ne jamais exposer de chaîne de connexion Neon, mot de passe ou clé privée dans les fichiers front-end.
 

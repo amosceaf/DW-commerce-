@@ -70,7 +70,7 @@ document.addEventListener('click',e=>{
 });
 if(document.body.classList.contains('app-page')){
  const token=localStorage.getItem('dwc_token');
- if(!token){location.replace('login.html');}
+ if(!token){window.DWC.readyOk=false;resolveReady(false);location.replace('login.html');}
  else{
   fetch(window.DWC.api+'/api/auth/me',{headers:{Authorization:'Bearer '+token},cache:'no-store'})
    .then(async r=>{const data=await r.json().catch(()=>({}));if(r.status===401){localStorage.removeItem('dwc_token');location.replace('login.html');throw new Error('Session expirée')}if(!r.ok)throw new Error(data.error||'Vérification du compte impossible');return data})

@@ -34,6 +34,8 @@ L'inscription, la connexion et le parcours d'abonnement sont raccordés au backe
 - Le Worker `dw-commerce-api` vérifie le JWT puis revalide à chaque requête l'existence de l'utilisateur actif, de son adhésion à l'entreprise et de l'état actif de l'entreprise.
 - Les routes `/api/workspace` et `/api/workspace/:key` ne prennent jamais `company_id` depuis le navigateur : elles utilisent exclusivement l'identifiant signé dans le JWT et confirmé par la base.
 - Les écritures exigent un abonnement `active` ou `trialing`; les lectures restent disponibles pour préserver l'accès aux données d'un espace en attente/expiré.
+- Chaque jeu de données possède un numéro de version : une écriture provenant d'un autre appareil avec une version périmée est refusée au lieu d'écraser silencieusement les modifications plus récentes.
+- `workspace_data` est une couche de compatibilité JSONB qui permet de conserver l'interface actuelle ; les tables métier relationnelles déjà présentes dans `commerce` restent disponibles pour une migration progressive ultérieure.
 - Le front-end attend la synchronisation initiale avant d'afficher les modules métier et migre les anciennes données locales vers le serveur lorsqu'aucune version serveur n'existe encore pour ce tenant.
 - Les données d'un tenant restent mises en cache dans le navigateur sous une clé incluant son identifiant d'entreprise ; ce cache n'est pas une frontière de sécurité.
 

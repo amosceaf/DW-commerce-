@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "DW Commerce",
+  "short_name": "DW Commerce",
+  "description": "L'espace de gestion pensé pour les commerçants et entrepreneurs.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7faf8",
+  "theme_color": "#276749",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

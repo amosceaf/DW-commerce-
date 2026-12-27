@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v=bottom-cta-fix-1">
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./app-icon.svg">
+<meta name="theme-color" content="#276749">
 </head>
 <body class="landing-page">
 <header class="site-header landing-header">
@@ -62,5 +66,7 @@
   <span>© <span id="year"></span> DW Commerce · Une solution Digital World</span>
 </footer>
 <script src="assets/js/app.js?v=explicit-trial-20261226"></script>
+
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
 </body>
 </html>

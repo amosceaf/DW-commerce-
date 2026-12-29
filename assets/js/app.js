@@ -31,24 +31,24 @@ function lockMutations(reason='expired'){
  if(location.pathname.endsWith('/subscription.html'))return;
  const isSettings=location.pathname.endsWith('/settings.html');
  document.querySelectorAll('form').forEach(f=>{
+  if(isSettings&&f.closest('.data-management'))return;
   f.querySelectorAll('input,select,textarea,button').forEach(el=>{el.disabled=true});
   f.addEventListener('submit',e=>e.preventDefault(),{capture:true});
  });
  document.querySelectorAll('button,[role="button"],[data-action]').forEach(el=>{
-  const dataControl=isSettings&&el.closest('.data-management')&&el.id!=='dwc-import';
-  const menuControl=el.id==='menu-toggle'||el.id==='sidebar-scrim';
-  if(!dataControl&&!menuControl&&!el.closest('#dwc-expired-lock')){el.setAttribute('aria-disabled','true');el.disabled=true}
+  const keepNavigation=el.closest('.side-nav')||el.closest('.app-topbar')||el.id==='menu-toggle'||el.id==='sidebar-scrim'||el.matches('[data-dwc-logout]')||el.closest('.data-management')||el.closest('#dwc-expired-lock');
+  if(!keepNavigation){el.setAttribute('aria-disabled','true');el.disabled=true}
  });
  if(isSettings)return;
  if(document.getElementById('dwc-expired-lock'))return;
  const overlay=document.createElement('div');
- overlay.id='dwc-expired-lock';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','dwc-expired-title');
- Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'2147483000',display:'grid',placeItems:'center',padding:'24px',background:'rgba(8,12,10,.58)',backdropFilter:'blur(3px)',WebkitBackdropFilter:'blur(3px)',color:'#fff',fontFamily:'inherit',textAlign:'center'});
+ overlay.id='dwc-expired-lock';overlay.setAttribute('role','status');overlay.setAttribute('aria-labelledby','dwc-expired-title');
+ Object.assign(overlay.style,{position:'fixed',top:'16px',right:'16px',zIndex:'2147483000',width:'min(460px,calc(100vw - 32px))',padding:'0',background:'transparent',color:'#fff',fontFamily:'inherit',pointerEvents:'none'});
  const panel=document.createElement('div');
- Object.assign(panel.style,{width:'min(100%,480px)',padding:'32px',border:'1px solid rgba(255,255,255,.14)',borderRadius:'20px',background:'#111916',boxShadow:'0 24px 80px rgba(0,0,0,.45)'});
- const title=document.createElement('h1');title.id='dwc-expired-title';title.textContent=reason==='unverified'?'Vérification de l’accès indisponible':reason==='pending'?'Abonnement requis':'Votre abonnement a expiré';Object.assign(title.style,{fontSize:'clamp(22px,4vw,30px)',margin:'0 0 12px'});
- const desc=document.createElement('p');desc.textContent=reason==='unverified'?'Nous ne pouvons pas confirmer votre abonnement pour le moment. Votre espace est verrouillé par sécurité. Vérifiez votre connexion puis actualisez la page. Vos données restent conservées.':reason==='pending'?'Votre espace DW Commerce est verrouillé jusqu’à l’activation d’un abonnement. Vos données restent conservées. Choisissez une formule pour accéder aux fonctionnalités.':'Votre espace DW Commerce est temporairement verrouillé. Vos données restent conservées. Renouvelez votre abonnement pour retrouver toutes vos fonctionnalités.';Object.assign(desc.style,{lineHeight:'1.65',color:'#c5d0ca',margin:'0 0 24px'});
- const link=document.createElement('a');link.href='subscription.html';link.textContent='Essayer gratuitement ou choisir une formule';Object.assign(link.style,{display:'inline-flex',alignItems:'center',justifyContent:'center',padding:'13px 20px',borderRadius:'10px',background:'#79b84a',color:'#081006',fontWeight:'700',textDecoration:'none'});
+ Object.assign(panel.style,{width:'100%',padding:'20px',border:'1px solid rgba(255,255,255,.14)',borderRadius:'16px',background:'#111916',boxShadow:'0 16px 48px rgba(0,0,0,.28)',pointerEvents:'auto'});
+ const title=document.createElement('h2');title.id='dwc-expired-title';title.textContent=reason==='unverified'?'Vérification de l’accès indisponible':reason==='pending'?'Abonnement requis':'Votre abonnement a expiré';Object.assign(title.style,{fontSize:'20px',margin:'0 0 8px'});
+ const desc=document.createElement('p');desc.textContent=reason==='unverified'?'Votre espace est en lecture seule pendant la vérification. Actualisez la page ou vérifiez votre connexion. Vos données restent conservées.':reason==='pending'?'Votre espace est en lecture seule jusqu’à l’activation d’un abonnement. Vos données restent conservées.':'Votre abonnement a expiré. Votre espace reste consultable et vos données sont conservées. Renouvelez votre accès pour modifier vos données.';Object.assign(desc.style,{fontSize:'14px',lineHeight:'1.55',color:'#c5d0ca',margin:'0 0 16px'});
+ const link=document.createElement('a');link.href='subscription.html';link.textContent='Essayer gratuitement ou choisir une formule';Object.assign(link.style,{display:'inline-flex',alignItems:'center',justifyContent:'center',padding:'11px 16px',borderRadius:'9px',background:'#79b84a',color:'#081006',fontWeight:'700',textDecoration:'none'});
  panel.append(title,desc,link);overlay.append(panel);document.body.append(overlay);
 }
 function accessNotice(data){
@@ -130,8 +130,13 @@ if(document.body.classList.contains('app-page')&&!location.pathname.endsWith('/s
    const response=await fetch(window.DWC.api+'/api/auth/me',{headers:{Authorization:'Bearer '+token},cache:'no-store'});
    const data=await response.json().catch(()=>({}));
    if(response.status===401){localStorage.removeItem('dwc_token');localStorage.removeItem('dwc_profile');location.replace('login.html');return}
-   if(!response.ok||data.access!==true){window.DWC.access=false;lockMutations(data.subscription?.status==='expired'?'expired':response.ok?'pending':'unverified');return}
-   window.DWC.access=true;window.DWC.subscription=data.subscription||null;
+   const sub=data.subscription||{};
+   const inferred=sub.status==='active'||(sub.status==='trialing'&&(!sub.ends_at||new Date(sub.ends_at)>new Date()));
+   const hasAccess=typeof data.access==='boolean'?data.access:inferred;
+   if(!response.ok||!hasAccess){window.DWC.access=false;lockMutations(sub.status==='expired'?'expired':response.ok?'pending':'unverified');return}
+   const wasLocked=document.body.classList.contains('subscription-expired')||!!document.getElementById('dwc-expired-lock');
+   window.DWC.access=true;window.DWC.subscription=sub;
+   if(wasLocked){location.reload();return}
    if(data.subscription?.ends_at){
     const remaining=new Date(data.subscription.ends_at).getTime()-Date.now();
     if(Number.isFinite(remaining)&&remaining<=0){window.DWC.access=false;lockMutations()}
